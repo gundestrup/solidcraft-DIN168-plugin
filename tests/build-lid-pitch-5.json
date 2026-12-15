@@ -1,6 +1,6 @@
 {
   "entry": "build-lid",
-  "description": "GL63 cap (pitch 5, no neck): the groove sweep needs the tightened helix tolerance (>0.02 mm fails in the kernel). GL80+ pitch-5 caps are unreliable and not covered.",
+  "description": "GL63 cap (pitch 5, no neck). Failed before the groove cutter's endpoints were moved off the bore surface (solidcraft#29376 mechanism).",
   "params": {
     "inner_id": "GL63",
     "with_neck": false,

@@ -71,6 +71,11 @@ pub const MAX_THREAD_STARTS: u32 = 8;
 const MIN_GROOVE_PITCHES: f64 = 4.25;
 /// Small inward overlap at the male bead roots to avoid tangent booleans.
 const BEAD_ROOT_OVERLAP: &str = "0.05 mm";
+/// Internal groove cutter: its profile endpoints start this far inside the
+/// bore, so the cutter crosses the bore cylinder instead of running edge-on
+/// along it (solidcraft#29376: coincident edges break the boolean, and the
+/// helix error grows with radius).
+const GROOVE_ROOT_OVERLAP: &str = "0.05 mm";
 
 impl Selection {
     pub fn defaults(topology: Topology) -> Self {
@@ -462,14 +467,6 @@ fn solve(sel: &Selection, topology: Topology) -> Result<Solved<'static>, Vec<Str
             warnings.push(format!("{} {}: {note}", side, size.id));
         }
     }
-    if topology == Topology::Lid && inner.pitch >= 5.0 && inner.nominal > 63.0 {
-        warnings.push(format!(
-            "{} is a pitch-{} cap larger than GL63: the swept groove cut is \
-             unreliable on the kernel (GL80 builds only for some skirt heights \
-             and clearances, GL125 fails); GL63 caps and adapters build",
-            inner.id, inner.pitch
-        ));
-    }
     if sel.inner_starts > 1
         || ((topology == Topology::Ring || sel.with_neck) && sel.outer_starts > 1)
     {
@@ -634,6 +631,12 @@ fn add_thread(
         // point unchanged so the nominal thread diameter is preserved.
         arcs[0][0][0] = json!(BEAD_ROOT_OVERLAP);
         arcs[2][2][0] = json!(BEAD_ROOT_OVERLAP);
+    } else {
+        // Mirror image for the cutter: the closing stem is at +embed (toward
+        // the axis), so sinking the surface endpoints toward the axis puts
+        // them in the bore's air, not on its cylinder.
+        arcs[0][0][0] = json!(GROOVE_ROOT_OVERLAP);
+        arcs[2][2][0] = json!(GROOVE_ROOT_OVERLAP);
     }
     for start_index in 0..starts {
         let suffix = if starts == 1 {
@@ -680,7 +683,8 @@ fn add_thread(
                 ((length_mm - 2.0 * geometry.span) / (pitch * starts as f64) * 2.0).floor() / 2.0,
             )
         };
-        let tolerance = helix_tolerance(radius_mm, turns_est);
+        let tolerance = (radius_mm * turns_est * 1.5e-4).max(0.01);
+        let tolerance = (tolerance * 1e4).round() / 1e4;
 
         commands.push(json!({"command": "sketch.create3d", "params": {"name": helix}}));
         commands.push(json!({
@@ -742,28 +746,6 @@ fn add_thread(
     }
     Ok(())
 }
-
-/// Sampling tolerance of a thread's helix path, in mm. It scales with
-/// radius x turns so the curve stays within the 500-point limit. Above
-/// ~0.02 mm the swept cut fails in the kernel ("intersection loop is left
-/// open", seen on every pitch-5 cap and on a 22 mm pitch-5 ring), so a
-/// coarse value is tightened to 0.5x: the finest the point limit allows is
-/// 0.41x-0.45x of the scaled value (rising with the turn count; measured on
-/// GL63, GL80, GL100 and GL125 with 22-24.5 mm skirts), and the finer helix also builds in minutes instead of
-/// failing after tens of minutes. Rounded up so it never undercuts that
-/// limit.
-fn helix_tolerance(radius_mm: f64, turns: f64) -> f64 {
-    let scaled = radius_mm * turns * 1.5e-4;
-    let tolerance = if scaled > COARSE_HELIX_TOLERANCE {
-        (scaled * 0.5).max(0.01)
-    } else {
-        scaled.max(0.01)
-    };
-    (tolerance * 1e4).ceil() / 1e4
-}
-
-/// Helix tolerances above this fail the swept-cut boolean.
-const COARSE_HELIX_TOLERANCE: f64 = 0.02;
 
 /// Emit the shared parameter block (both topologies share these names).
 fn add_thread_params(
@@ -1684,41 +1666,23 @@ mod tests {
     }
 
     #[test]
-    fn pitch_five_lid_warns_about_kernel_failure() {
-        let sel = Selection {
-            inner_id: "GL80".into(),
-            outer_id: "GL45".into(),
-            skirt_height: 22.0,
-            ..Selection::defaults(Topology::Lid)
-        };
-        let solved = solve(&sel, Topology::Lid).expect("solves");
-        assert!(solved
-            .warnings
+    fn internal_groove_cutter_starts_off_the_bore_surface() {
+        // The cutter's surface endpoints must not lie on the bore cylinder
+        // (solidcraft#29376: coincident edges break the boolean at large radii).
+        let plan = plan(&ring("GL63", "GL80"), Topology::Ring, 0, &[]).unwrap();
+        let profile = plan
+            .commands
             .iter()
-            .any(|w| w.contains("larger than GL63")));
-        let sel = Selection {
-            inner_id: "GL63".into(),
-            ..sel
-        };
-        let solved = solve(&sel, Topology::Lid).expect("solves");
-        assert!(!solved
-            .warnings
+            .position(|c| {
+                c["command"] == json!("sketch.create")
+                    && c["params"]["name"] == json!("internal-gl63-profile")
+            })
+            .unwrap();
+        let arcs: Vec<_> = plan.commands[profile + 1..]
             .iter()
-            .any(|w| w.contains("larger than GL63")));
-        let solved = solve(&Selection::defaults(Topology::Lid), Topology::Lid).expect("solves");
-        assert!(!solved
-            .warnings
-            .iter()
-            .any(|w| w.contains("larger than GL63")));
-    }
-
-    #[test]
-    fn coarse_helix_tolerance_is_tightened() {
-        // GL63 cap: 30.5 mm radius, 5.3 turns -> 0.0242 scaled, 0.0121 used.
-        assert!((helix_tolerance(30.5, 5.3) - 0.0122).abs() < 1e-4);
-        // GL45 lid stays at its historic value.
-        assert!((helix_tolerance(21.5, 5.5) - 0.0178).abs() < 1e-4);
-        // Never below the 0.01 floor.
-        assert!(helix_tolerance(5.0, 2.0) >= 0.01);
+            .take_while(|c| c["command"] == json!("sketch.arc.three_point"))
+            .collect();
+        assert_eq!(arcs[0]["params"]["start"][0], json!(GROOVE_ROOT_OVERLAP));
+        assert_eq!(arcs[2]["params"]["end"][0], json!(GROOVE_ROOT_OVERLAP));
     }
 }

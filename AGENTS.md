@@ -151,17 +151,14 @@ skirt) stay plain mm: the groove always fills the wall exactly.
   Ending the swept tube exactly on the face produces a near-coincident
   vertex and SMLib fails the boolean ("entity already related" /
   "no radial sector").
-- Helix tolerance: sweeps fail ("intersection loop is left open") when the
-  helix path's sampling tolerance exceeds ~0.02 mm. It scales with
-  radius x turns (`helix_tolerance` in `src/plan.rs`), so pitch-5 caps and
-  long pitch-5 rings were hit; values above 0.02 are now tightened to 0.5x.
-  The 500-point limit sets a floor (~0.41-0.45x of the scaled value, rising
-  with turns): GL125 caps cannot go fine enough and still fail; GL80 caps
-  fail some skirt heights with a different boolean error
-  ("split_intersecting_proto_edges") unrelated to tolerance. A 22 mm
-  pitch-5 *ring* still fails even at 0.0125. Reproduce quickly with
-  `target/debug/dump_plan` + `solidcraft-cli run`; the point-limit error
-  names the achievable tolerance, so probe with `tolerance: 0.0001`.
+- Both sweep profiles must start OFF their cylinder: the helix lies on the
+  bore (cut) or core (bead) cylinder, so a profile endpoint at x=0 sweeps
+  into an edge that lies on it and the boolean fails ("intersection loop
+  is left open" / "proto edges overlap"; solidcraft#29376). The failure grows
+  with radius. `BEAD_ROOT_OVERLAP` (external) and `GROOVE_ROOT_OVERLAP`
+  (internal) sink the two surface endpoints 0.05 mm; this fixed every
+  pitch-5 cap (GL63-GL125). The helix tolerance (radius x turns x 1.5e-4)
+  is not the cause: coarse values build once the overlap is in.
 - Non-circular profiles sweep with `orientation: [0,0,1]` or the default
   path frame twists the bead.
 - Some parameter combinations make the sweep boolean extremely slow

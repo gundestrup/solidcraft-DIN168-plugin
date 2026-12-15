@@ -18,16 +18,21 @@ version is also published as a README badge, restamped by `scripts/test.sh`.
 
 ### Known limitations
 
-- Pitch-5 caps larger than GL63 (GL70–GL125, `build-lid`) are unreliable
-  in the kernel: GL80 fails at some skirt heights (22, 23 mm) and builds at
-  others (clearance 0.2), GL125 fails even at the finest helix tolerance the
-  500-point limit allows. `validate` warns. GL63 caps/adapters and all
-  pitch-5 rings build.
 - The male (bead) thread profile is unverified: R2 on the crest and R1 on
   the core transitions, whereas the ModelsCAD figure and the original
   Python generator suggest R1 at the crest. The cap (internal) side is
   verified against the Duran GL32 drawing. See README "Verification
   status".
+
+### Fixed — pitch-5 caps and large caps
+
+- The internal groove cutter's two surface endpoints lay exactly on the bore
+  cylinder its helix runs on, so the swept cut's boolean met the bore along
+  coincident edges and the kernel refused it ("intersection loop is left
+  open", "proto edges overlap"), worse with radius. The endpoints now start
+  0.05 mm inside the bore, as the external bead already did. GL63, GL80,
+  GL100 and GL125 caps and a 22 mm pitch-5 ring build as closed solids
+  (regression cases added). Same mechanism as tangency-labs/solidcraft#29376.
 
 ### Fixed — catalogue data
 

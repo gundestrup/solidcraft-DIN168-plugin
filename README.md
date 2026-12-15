@@ -263,10 +263,8 @@ builds warn.
   large→small adapter pairs and 248 of 275 ring pairs (the other 27 are
   neighbouring sizes whose wall would be under 1.5 mm). Real-kernel builds
   were measured for pitches 2, 2.5, 3, 3.5 and 4 (caps, adapters, rings).
-  **Pitch-5 caps:** GL63 caps and GL63→GL45 adapters build (fixed by a
-  finer helix tolerance; see CHANGELOG). Larger pitch-5 caps (GL70–GL125)
-  are unreliable: GL80 builds only for some skirt heights and clearances,
-  GL125 fails in the kernel, and `validate` warns. Pitch-5 rings build.
+  Pitch-5 caps and adapters (GL63–GL125) build too; they failed until the
+  groove cutter's profile was moved off the bore surface (see CHANGELOG).
 - **Diameters and pitches:** match the BAER and micro-components tables and
   the tolerance columns of the DIN 168 table as reproduced by ModelsCAD;
   GL28/32/40/45 also match SCAT's measured values. None of these is DIN
