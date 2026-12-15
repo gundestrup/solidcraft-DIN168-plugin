@@ -321,9 +321,8 @@ scripts/build.sh
 Requires the stable Rust toolchain with `wasm32-unknown-unknown` and
 `wasm-tools` (`brew install rustup wasm-tools`).
 
-Requires SolidCraft 0.61.0 or newer (`min_host_version`). The 0.2.0 test
-suite ran on 0.65.0 (see the badge above and `CHANGELOG.md`); 0.61–0.64 were
-not re-run for this release.
+Requires SolidCraft 0.65.0 or newer (`min_host_version`), the host the 0.2.0
+test suite ran on (see the badge above and `CHANGELOG.md`).
 
 ## Develop
 

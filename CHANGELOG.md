@@ -11,6 +11,11 @@ First tagged release (0.1.0 below was never tagged or published; it is
 the internal baseline). Verified with SolidCraft 0.65.0; the tested host
 version is also published as a README badge, restamped by `scripts/test.sh`.
 
+### Changed
+
+- `min_host_version` raised from 0.61.0 to 0.65.0, the only host the 0.2.0
+  suite was run on.
+
 ### Changed — licence
 
 - Dual-licensed `MIT OR Apache-2.0` (adds `LICENSE-APACHE`), matching
