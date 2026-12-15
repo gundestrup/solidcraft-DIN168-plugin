@@ -1,0 +1,39 @@
+{
+  "entry": "build-lid",
+  "description": "GL80 cap (pitch 5): failed at 22 and 23 mm skirts before the groove-root overlap.",
+  "params": {
+    "inner_id": "GL80",
+    "with_neck": false,
+    "opening_diameter": 24,
+    "skirt_height": 22
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "topology": "lid",
+        "inner": "GL80"
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "bodies": [
+        {
+          "closed": true,
+          "bbox": {
+            "min": [
+              -43,
+              -43,
+              0
+            ],
+            "max": [
+              43,
+              43,
+              25
+            ]
+          }
+        }
+      ]
+    },
+    "tolerance": 0.01
+  }
+}

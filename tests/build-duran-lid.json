@@ -1,0 +1,58 @@
+{
+  "entry": "build-lid",
+  "description": "Duran GL32 cap reference from the PDF: four starts, 21.8 mm skirt, 2.2 mm plate, 12.75 mm opening, 24 mm overall height, and a 38.2 mm barrel. The 40.9 mm maximum envelope, holding cams, ribs, and lip seal are not modelled.",
+  "params": {
+    "inner_id": "GL32",
+    "inner_starts": 4,
+    "inner_clearance": 0,
+    "skirt_height": 21.8,
+    "plate_thickness": 2.2,
+    "cap_wall": 2.925,
+    "with_neck": false,
+    "opening_diameter": 12.75
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "topology": "lid",
+        "inner": "GL32",
+        "outer": null,
+        "dimensions": {
+          "inner_bore_r": 14.825,
+          "inner_groove_root_r": 16.175,
+          "inner_pitch": 4.0,
+          "inner_lead": 16.0,
+          "inner_width": 2.7,
+          "inner_depth": 1.35,
+          "inner_r1": 0.9882,
+          "inner_r2": 0.6,
+          "inner_starts": 4,
+          "has_neck": false,
+          "through_bore_r": 6.375,
+          "opening_diameter": 12.75,
+          "cap_skirt_wall": 2.925,
+          "cap_outer_r": 19.1,
+          "cap_outer_diameter": 38.2,
+          "cap_shell_height": 24.0,
+          "skirt_height": 21.8,
+          "plate_thickness": 2.2,
+          "riser_height": 0.0,
+          "lid_height": 24.0
+        }
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "bodies": [
+        {
+          "closed": true,
+          "bbox": {
+            "min": [-19.1, -19.1, 0],
+            "max": [19.1, 19.1, 24]
+          }
+        }
+      ]
+    },
+    "tolerance": 0.01
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "entry": "build-ring",
+  "description": "Hand-calculated GL63 x GL80 pitch-5 reference; builds both thread profiles on the real kernel.",
+  "params": {
+    "inner_id": "GL63",
+    "outer_id": "GL80"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "topology": "ring",
+        "inner": "GL63",
+        "outer": "GL80",
+        "dimensions": {
+          "inner_bore_r": 30.5,
+          "inner_groove_root_r": 32.0,
+          "inner_pitch": 5.0,
+          "inner_lead": 5.0,
+          "inner_width": 3.0,
+          "inner_depth": 1.5,
+          "inner_r1": 1.098,
+          "inner_r2": 0.8,
+          "inner_span": 1.8558,
+          "outer_core_r": 38.25,
+          "outer_crest_r": 39.6,
+          "outer_pitch": 5.0,
+          "outer_lead": 5.0,
+          "outer_width": 3.0,
+          "outer_depth": 1.35,
+          "outer_d2": 77.866,
+          "outer_r1": 1.098,
+          "outer_r2": 0.8,
+          "outer_span": 1.8172,
+          "wall_thickness": 6.25,
+          "outer_bead_turns": 2.0,
+          "height": 13.635
+        }
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "bodies": [
+        {
+          "closed": true,
+          "bbox": {
+            "min": [-39.6, -39.6, 0],
+            "max": [39.6, 39.6, 13.635]
+          }
+        }
+      ]
+    },
+    "tolerance": 0.01
+  }
+}

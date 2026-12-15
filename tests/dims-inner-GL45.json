@@ -1,0 +1,36 @@
+{
+  "entry": "validate",
+  "description": "GL45 as the lid's internal thread: DIN 168 bands solve to the expected dims.",
+  "params": {
+    "topology": "lid",
+    "inner_id": "GL45",
+    "outer_id": "GL14"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "ok": true,
+        "topology": "lid",
+        "inner": "GL45",
+        "outer": "GL14",
+        "dimensions": {
+          "inner_bore_r": 21.475,
+          "inner_groove_root_r": 22.825,
+          "inner_pitch": 4.0,
+          "inner_lead": 4.0,
+          "inner_width": 2.7,
+          "inner_depth": 1.35,
+          "inner_r1": 0.9882,
+          "inner_r2": 0.6,
+          "inner_span": 1.5702,
+          "inner_starts": 1,
+          "through_bore_r": 4.56,
+          "riser_height": 5.677,
+          "outer_bead_turns": 1.5,
+          "lid_height": 26.177
+        }
+      }
+    },
+    "tolerance": 0.002
+  }
+}

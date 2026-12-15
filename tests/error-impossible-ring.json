@@ -1,0 +1,6 @@
+{
+  "entry": "build-ring",
+  "description": "A same-size ring is geometrically impossible: the groove root is wider than the male core.",
+  "params": {"inner_id": "GL32", "outer_id": "GL32"},
+  "expect": {"error": "invalid_input"}
+}

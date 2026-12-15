@@ -1,0 +1,37 @@
+{
+  "entry": "validate",
+  "description": "GL90 as the lid's internal thread: DIN 168 bands solve to the expected dims.",
+  "params": {
+    "topology": "lid",
+    "inner_id": "GL90",
+    "outer_id": "GL14",
+    "skirt_height": 22.0
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "ok": true,
+        "topology": "lid",
+        "inner": "GL90",
+        "outer": "GL14",
+        "dimensions": {
+          "inner_bore_r": 44.0,
+          "inner_groove_root_r": 45.5,
+          "inner_pitch": 5.0,
+          "inner_lead": 5.0,
+          "inner_width": 3.0,
+          "inner_depth": 1.5,
+          "inner_r1": 1.098,
+          "inner_r2": 0.8,
+          "inner_span": 1.8558,
+          "inner_starts": 1,
+          "through_bore_r": 4.56,
+          "riser_height": 5.677,
+          "outer_bead_turns": 1.5,
+          "lid_height": 30.177
+        }
+      }
+    },
+    "tolerance": 0.002
+  }
+}

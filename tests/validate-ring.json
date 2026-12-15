@@ -1,0 +1,17 @@
+{
+  "entry": "validate",
+  "description": "GL36 internal x GL45 male is a valid ring pair and reports the DIN 168 spec dimensions.",
+  "params": {"topology": "ring", "inner_id": "GL36", "outer_id": "GL45"},
+  "expect": {
+    "reply": {"result": {
+      "ok": true, "topology": "ring",
+      "dimensions": {
+        "inner_bore_r": 16.975, "inner_depth": 1.35, "inner_pitch": 4.0,
+        "inner_r1": 0.9882, "inner_r2": 0.6,
+        "outer_crest_r": 22.175, "outer_depth": 1.2, "outer_d2": 43.513,
+        "wall_thickness": 2.65
+      }
+    }},
+    "tolerance": 0.001
+  }
+}

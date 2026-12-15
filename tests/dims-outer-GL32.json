@@ -1,0 +1,38 @@
+{
+  "entry": "validate",
+  "description": "GL32 as the lid's male neck on a GL25x3.0 cap: DIN 168 bands solve to the expected dims.",
+  "params": {
+    "topology": "lid",
+    "inner_id": "GL25x3.0",
+    "outer_id": "GL32",
+    "skirt_height": 18.0
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "ok": true,
+        "topology": "lid",
+        "inner": "GL25x3.0",
+        "outer": "GL32",
+        "dimensions": {
+          "outer_core_r": 14.475,
+          "outer_crest_r": 15.675,
+          "outer_pitch": 4.0,
+          "outer_lead": 4.0,
+          "outer_width": 2.7,
+          "outer_depth": 1.2,
+          "outer_d2": 30.5124,
+          "outer_r1": 0.9882,
+          "outer_r2": 0.6,
+          "outer_span": 1.54,
+          "outer_starts": 1,
+          "through_bore_r": 12.975,
+          "riser_height": 9.08,
+          "outer_bead_turns": 1.5,
+          "lid_height": 29.58
+        }
+      }
+    },
+    "tolerance": 0.002
+  }
+}

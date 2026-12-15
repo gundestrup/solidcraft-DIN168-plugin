@@ -1,0 +1,36 @@
+solidcraft-DIN168-plugin
+Copyright (c) 2026 Svend Gundestrup
+
+Provenance and licensing notes
+==============================
+
+This plugin is an independent reimplementation, licensed MIT (and, from 0.2.0, also
+Apache-2.0 at the user's option), of the construction recipes proven in the author's
+own research prototype `DIN168-3d` (part of the `gundestrup/tools`
+repository, published under AGPLv3). No files were copied from that tree;
+the dimensional rules and command sequences were re-derived from the
+validated design notes.
+
+Dimensional data in `data/din168-catalogue.json` reproduces published DIN 168
+round-thread diameter/pitch tables from secondary technical references, not
+the DIN standard document (DIN 168-1:1998-04) itself. Published anomalies are
+flagged in per-entry `note` fields; three values (GL100 male outer,
+GL112 male core, GL56 male core) are corrected to the DIN table's tolerance
+columns (ModelsCAD reproduction), with the printed value kept under
+`published`.
+
+  DIN 168-1  https://www.dinmedia.de/en/standard/din-168-1/3361471
+  BAER Tools https://www.gewindebohrer.de/en/service/thread-standards/round-thread-din-168
+  cross-checked row-for-row against
+             https://micro-components.com/resources/threads/knuckle-thread-din-168/
+
+  ModelsCAD  https://modelscad.com/thread/thread-page26-eng
+             (tolerance columns; basis of the three corrections)
+  GL threads generator by StenM (GPL v3), used only to cross-check dimensions
+             and pitches; no code or geometry was copied:
+             https://www.printables.com/model/533893-gl-threads-generator
+
+DIN is a registered trademark of DIN Deutsches Institut fuer Normung e.V.
+This project is not affiliated with, endorsed or certified by DIN.
+Generated models are dimensionally faithful to the cited secondary sources;
+they are not a certification of fit, seal or pressure rating.

@@ -1,0 +1,44 @@
+{
+  "entry": "build-lid",
+  "description": "GL63 cap (pitch 5, no neck). Failed before the groove cutter's endpoints were moved off the bore surface (solidcraft#29376 mechanism).",
+  "params": {
+    "inner_id": "GL63",
+    "with_neck": false,
+    "opening_diameter": 20,
+    "skirt_height": 22
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "topology": "lid",
+        "inner": "GL63",
+        "dimensions": {
+          "inner_pitch": 5.0,
+          "inner_bore_r": 30.5,
+          "inner_groove_root_r": 32.0
+        }
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "bodies": [
+        {
+          "closed": true,
+          "bbox": {
+            "min": [
+              -34.5,
+              -34.5,
+              0
+            ],
+            "max": [
+              34.5,
+              34.5,
+              25
+            ]
+          }
+        }
+      ]
+    },
+    "tolerance": 0.01
+  }
+}

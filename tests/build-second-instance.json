@@ -1,0 +1,43 @@
+{
+  "entry": "build-ring",
+  "description": "Second build in one design: the stored `instances` record makes this run namespace every parameter and feature name `_2`, so its live params never collide with the first part's.",
+  "design": "one-ring.sc",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "instance": 2,
+        "name": "DIN168-GL36-in-GL45-out-H9.08 2",
+        "topology": "ring",
+        "inner": "GL36",
+        "outer": "GL45"
+      }
+    },
+    "model": {
+      "body_count": 2,
+      "bodies": [
+        {
+          "name": "DIN168-GL36-in-GL45-out-H20",
+          "closed": true
+        },
+        {
+          "name": "DIN168-GL36-in-GL45-out-H9.08 2",
+          "closed": true,
+          "bbox": {
+            "min": [
+              -22.175,
+              -22.175,
+              0
+            ],
+            "max": [
+              22.175,
+              22.175,
+              9.081
+            ]
+          }
+        }
+      ]
+    },
+    "tolerance": 0.005
+  }
+}

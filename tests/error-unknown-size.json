@@ -1,0 +1,6 @@
+{
+  "entry": "build-ring",
+  "description": "Unknown catalogue ids are refused before any command runs.",
+  "params": {"inner_id": "GL99", "outer_id": "GL45"},
+  "expect": {"error": "invalid_input"}
+}

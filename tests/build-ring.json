@@ -1,0 +1,49 @@
+{
+  "entry": "build-ring",
+  "description": "GL36 internal x GL45 male ring at defaults (auto height: 1.5 bead turns): spec dims and closed-body bounds.",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "topology": "ring",
+        "inner": "GL36",
+        "outer": "GL45",
+        "dimensions": {
+          "inner_bore_r": 16.975,
+          "inner_groove_root_r": 18.325,
+          "inner_depth": 1.35,
+          "inner_width": 2.7,
+          "inner_pitch": 4.0,
+          "outer_crest_r": 22.175,
+          "outer_depth": 1.2,
+          "outer_width": 2.7,
+          "outer_pitch": 4.0,
+          "wall_thickness": 2.65,
+          "outer_bead_turns": 1.5,
+          "height": 9.081
+        }
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "bodies": [
+        {
+          "closed": true,
+          "bbox": {
+            "min": [
+              -22.175,
+              -22.175,
+              0
+            ],
+            "max": [
+              22.175,
+              22.175,
+              9.081
+            ]
+          }
+        }
+      ]
+    },
+    "tolerance": 0.005
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "entry": "catalogue",
+  "description": "The catalogue entry lists the 24 DIN 168 sizes without touching the design.",
+  "params": {},
+  "expect": {"reply": {"result": {"sizes": 24}}}
+}
