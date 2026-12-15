@@ -1,0 +1,6 @@
+{
+  "entry": "validate",
+  "description": "A 10 mm skirt cannot hold the ~4.25-pitch GL45 groove sweep.",
+  "params": {"topology": "lid", "inner_id": "GL45", "outer_id": "GL32", "skirt_height": 10},
+  "expect": {"reply": {"result": {"ok": false}}}
+}

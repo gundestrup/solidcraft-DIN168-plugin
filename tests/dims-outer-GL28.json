@@ -1,0 +1,38 @@
+{
+  "entry": "validate",
+  "description": "GL28 as the lid's male neck on a GL20 cap: DIN 168 bands solve to the expected dims.",
+  "params": {
+    "topology": "lid",
+    "inner_id": "GL20",
+    "outer_id": "GL28",
+    "skirt_height": 18.0
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "ok": true,
+        "topology": "lid",
+        "inner": "GL20",
+        "outer": "GL28",
+        "dimensions": {
+          "outer_core_r": 12.865,
+          "outer_crest_r": 13.725,
+          "outer_pitch": 3.0,
+          "outer_lead": 3.0,
+          "outer_width": 2.025,
+          "outer_depth": 0.86,
+          "outer_d2": 26.8843,
+          "outer_r1": 0.7412,
+          "outer_r2": 0.5,
+          "outer_span": 1.1812,
+          "outer_starts": 1,
+          "through_bore_r": 11.365,
+          "riser_height": 6.863,
+          "outer_bead_turns": 1.5,
+          "lid_height": 27.363
+        }
+      }
+    },
+    "tolerance": 0.002
+  }
+}

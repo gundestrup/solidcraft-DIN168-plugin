@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "din168",
+  "name": "DIN 168 Glass Threads",
+  "kind": "plugin",
+  "version": "0.2.0",
+  "licence": "MIT OR Apache-2.0",
+  "min_app_version": "0.61.0",
+  "summary": "Parametric DIN 168 GL round-thread parts for laboratory glassware: ring adapters and caps/lids, all 24 catalogue sizes GL8-GL125.",
+  "description": "README.md",
+  "category": "generators",
+  "tags": [
+    "threads",
+    "din168",
+    "gl45",
+    "knuckle-thread",
+    "round-thread",
+    "glassware",
+    "laboratory",
+    "adapters",
+    "3d-printing",
+    "parametric"
+  ],
+  "permissions": [
+    "commands:construct",
+    "commands:inspect",
+    "commands:parameters",
+    "commands:sketch",
+    "commands:solid",
+    "commands:storage"
+  ],
+  "files": [
+    {
+      "asset": "din168-0.2.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/ring.png",
+      "role": "image"
+    },
+    {
+      "path": "images/lid.png",
+      "role": "image"
+    },
+    {
+      "path": "images/ring-section.png",
+      "role": "image"
+    },
+    {
+      "path": "images/lid-section.png",
+      "role": "image"
+    },
+    {
+      "path": "images/duran-cap.png",
+      "role": "image"
+    },
+    {
+      "path": "images/duran-cap-section.png",
+      "role": "image"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[package]
+# The crate name sets the built file's name, `din168.wasm`; plugin.json names it as the module.
+name = "din168"
+version = "0.2.0"
+edition = "2021"
+publish = false
+license = "MIT OR Apache-2.0"
+description = "SolidCraft command plugin building parametric DIN 168 GL round-thread parts"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Guest glue (src/plugin.rs) compiles only for wasm32 — see src/lib.rs.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wit-bindgen = "0.63"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

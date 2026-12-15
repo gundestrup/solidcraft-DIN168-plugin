@@ -1,0 +1,55 @@
+{
+  "entry": "build-lid",
+  "description": "Hand-calculated GL8 x GL10 pitch-2 reference; builds both thread profiles on the real kernel.",
+  "params": {
+    "inner_id": "GL8",
+    "outer_id": "GL10"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "topology": "lid",
+        "inner": "GL8",
+        "outer": "GL10",
+        "dimensions": {
+          "inner_bore_r": 3.55,
+          "inner_groove_root_r": 4.25,
+          "inner_pitch": 2.0,
+          "inner_lead": 2.0,
+          "inner_width": 1.4,
+          "inner_depth": 0.7,
+          "inner_r1": 0.5124,
+          "inner_r2": 0.3,
+          "inner_span": 0.8046,
+          "outer_core_r": 4.2125,
+          "outer_crest_r": 4.7625,
+          "outer_pitch": 2.0,
+          "outer_lead": 2.0,
+          "outer_width": 1.4,
+          "outer_depth": 0.55,
+          "outer_d2": 9.2928,
+          "outer_r1": 0.5124,
+          "outer_r2": 0.3,
+          "outer_span": 0.7689,
+          "through_bore_r": 2.7125,
+          "cap_outer_diameter": 13.5,
+          "riser_height": 4.538,
+          "lid_height": 25.038
+        }
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "bodies": [
+        {
+          "closed": true,
+          "bbox": {
+            "min": [-6.75, -6.75, 0],
+            "max": [6.75, 6.75, 25.038]
+          }
+        }
+      ]
+    },
+    "tolerance": 0.01
+  }
+}

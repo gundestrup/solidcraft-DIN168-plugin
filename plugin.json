@@ -1,0 +1,595 @@
+{
+  "id": "din168",
+  "name": "DIN 168 Glass Threads",
+  "version": "0.2.0",
+  "description": "Builds parametric DIN 168 GL round-thread parts: ring adapters and cap/lid adapters for laboratory glassware.",
+  "min_host_version": "0.61.0",
+  "updates": {
+    "github": "gundestrup/solidcraft-DIN168-plugin"
+  },
+  "capabilities": [
+    "commands@0.2",
+    "storage@0.1"
+  ],
+  "runtime": {
+    "module": "din168.wasm",
+    "data_format": 1,
+    "commands": [
+      "parameters.add",
+      "sketch.create3d",
+      "sketch.equation_curve",
+      "construct.plane.along_path",
+      "sketch.create",
+      "sketch.arc.three_point",
+      "sketch.line",
+      "sketch.finish",
+      "solid.cylinder",
+      "solid.hole",
+      "solid.sweep",
+      "inspect.measure",
+      "storage.get",
+      "storage.set"
+    ],
+    "entries": [
+      {
+        "name": "catalogue",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "List Sizes"
+        }
+      },
+      {
+        "name": "validate",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "topology": {
+              "type": "string",
+              "title": "Topology",
+              "default": "ring",
+              "oneOf": [
+                {
+                  "const": "ring",
+                  "title": "Ring adapter (threaded ring on a neck)"
+                },
+                {
+                  "const": "lid",
+                  "title": "Cap/lid (internal thread, optional male neck)"
+                }
+              ]
+            },
+            "inner_id": {
+              "type": "string",
+              "title": "Internal thread (cap side)",
+              "enum": [
+                "GL8",
+                "GL10",
+                "GL12",
+                "GL14",
+                "GL16",
+                "GL18",
+                "GL20",
+                "GL22",
+                "GL25x3.0",
+                "GL25x3.5",
+                "GL28",
+                "GL32",
+                "GL36",
+                "GL40",
+                "GL45",
+                "GL50",
+                "GL56",
+                "GL63",
+                "GL70",
+                "GL80",
+                "GL90",
+                "GL100",
+                "GL112",
+                "GL125"
+              ],
+              "default": "GL36",
+              "description": "GL size of the internal (cap-side) thread."
+            },
+            "outer_id": {
+              "type": "string",
+              "title": "Male thread (glass-neck side)",
+              "enum": [
+                "GL8",
+                "GL10",
+                "GL12",
+                "GL14",
+                "GL16",
+                "GL18",
+                "GL20",
+                "GL22",
+                "GL25x3.0",
+                "GL25x3.5",
+                "GL28",
+                "GL32",
+                "GL36",
+                "GL40",
+                "GL45",
+                "GL50",
+                "GL56",
+                "GL63",
+                "GL70",
+                "GL80",
+                "GL90",
+                "GL100",
+                "GL112",
+                "GL125"
+              ],
+              "default": "GL45",
+              "description": "GL size of the male (glass-neck side) thread."
+            },
+            "inner_clearance": {
+              "type": "number",
+              "title": "Bore clearance",
+              "default": 0.15,
+              "minimum": 0,
+              "unit": "mm",
+              "description": "Radial clearance added to the internal bore beyond the GL core mid-band.",
+              "x-solidcraft-section": "Fit",
+              "x-solidcraft-help": "https://github.com/gundestrup/solidcraft-DIN168-plugin#fit-and-clearances"
+            },
+            "outer_clearance": {
+              "type": "number",
+              "title": "Bead reduction",
+              "default": 0.15,
+              "minimum": 0,
+              "unit": "mm",
+              "description": "Reduction of the male bead depth below its mid-band (glass-side clearance).",
+              "x-solidcraft-help": "https://github.com/gundestrup/solidcraft-DIN168-plugin#fit-and-clearances"
+            },
+            "inner_starts": {
+              "type": "integer",
+              "title": "Internal starts",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Starts of the internal thread; multi-start repeats the groove.",
+              "x-solidcraft-section": "Starts"
+            },
+            "outer_starts": {
+              "type": "integer",
+              "title": "Male starts",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Starts of the male thread; multi-start repeats the bead."
+            },
+            "name": {
+              "type": "string",
+              "title": "Part name (optional)",
+              "description": "Optional name for the created part."
+            },
+            "height": {
+              "type": "number",
+              "title": "Adapter height",
+              "default": 0,
+              "minimum": 0,
+              "unit": "mm",
+              "description": "Overall height of the ring adapter in mm. 0 derives it from the bead turns. Custom values snap up so the bead ends on a half-turn boundary.",
+              "x-solidcraft-section": "Ring adapter"
+            },
+            "outer_turns": {
+              "type": "number",
+              "title": "Bead turns",
+              "default": 0,
+              "minimum": 0,
+              "description": "Turns of the outer male bead; overrides the mm height when set. 0 = automatic after real glassware: 1.5 turns up to GL45, 2 turns above.",
+              "x-solidcraft-section": "Ring adapter"
+            },
+            "skirt_height": {
+              "type": "number",
+              "title": "Skirt height",
+              "default": 18,
+              "minimum": 6,
+              "unit": "mm",
+              "description": "Internal thread engagement height. The Duran GL32 drawing specifies 21.8 mm; the cap shell height is skirt plus plate.",
+              "x-solidcraft-section": "Lid",
+              "x-solidcraft-help": "https://github.com/gundestrup/solidcraft-DIN168-plugin#din-168-definitions"
+            },
+            "plate_thickness": {
+              "type": "number",
+              "title": "Plate thickness",
+              "default": 3,
+              "minimum": 1,
+              "unit": "mm",
+              "description": "Thickness of the cap's top plate."
+            },
+            "with_neck": {
+              "type": "boolean",
+              "title": "Add male neck",
+              "default": true,
+              "description": "Add the male-threaded outlet neck. Disable for a standalone cap such as the Duran GL32 closure.",
+              "x-solidcraft-section": "Lid"
+            },
+            "opening_diameter": {
+              "type": "number",
+              "title": "Cap opening",
+              "default": 12.75,
+              "minimum": 1,
+              "unit": "mm",
+              "description": "Through-opening in the top plate when the male neck is disabled; ignored when a neck is added.",
+              "x-solidcraft-section": "Lid"
+            },
+            "riser_height": {
+              "type": "number",
+              "title": "Neck height",
+              "default": 0,
+              "minimum": 0,
+              "unit": "mm",
+              "description": "Height of the male-threaded neck above the plate in mm. Used only when a neck is added; 0 derives it from the bead turns. Custom values snap up so the bead ends on a half-turn boundary."
+            },
+            "riser_turns": {
+              "type": "number",
+              "title": "Neck bead turns",
+              "default": 0,
+              "minimum": 0,
+              "description": "Turns of the neck's male bead; used only when a neck is added. Overrides the mm height when set. 0 = automatic after real glassware: 1.5 turns up to GL45, 2 turns above."
+            },
+            "cap_wall": {
+              "type": "number",
+              "title": "Skirt wall",
+              "default": 2.5,
+              "minimum": 1.5,
+              "unit": "mm",
+              "description": "Minimum radial wall outside the actual internal groove root."
+            },
+            "riser_wall": {
+              "type": "number",
+              "title": "Neck wall",
+              "default": 1.5,
+              "minimum": 0.5,
+              "unit": "mm",
+              "description": "Wall thickness of the neck riser, around the through bore; ignored when the neck is disabled."
+            }
+          },
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Validate Selection"
+        }
+      },
+      {
+        "name": "build-ring",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "inner_id": {
+              "type": "string",
+              "title": "Internal thread (cap side)",
+              "enum": [
+                "GL8",
+                "GL10",
+                "GL12",
+                "GL14",
+                "GL16",
+                "GL18",
+                "GL20",
+                "GL22",
+                "GL25x3.0",
+                "GL25x3.5",
+                "GL28",
+                "GL32",
+                "GL36",
+                "GL40",
+                "GL45",
+                "GL50",
+                "GL56",
+                "GL63",
+                "GL70",
+                "GL80",
+                "GL90",
+                "GL100",
+                "GL112",
+                "GL125"
+              ],
+              "default": "GL36",
+              "description": "GL size of the internal (cap-side) thread."
+            },
+            "outer_id": {
+              "type": "string",
+              "title": "Male thread (glass-neck side)",
+              "enum": [
+                "GL8",
+                "GL10",
+                "GL12",
+                "GL14",
+                "GL16",
+                "GL18",
+                "GL20",
+                "GL22",
+                "GL25x3.0",
+                "GL25x3.5",
+                "GL28",
+                "GL32",
+                "GL36",
+                "GL40",
+                "GL45",
+                "GL50",
+                "GL56",
+                "GL63",
+                "GL70",
+                "GL80",
+                "GL90",
+                "GL100",
+                "GL112",
+                "GL125"
+              ],
+              "default": "GL45",
+              "description": "GL size of the male (glass-neck side) thread."
+            },
+            "inner_clearance": {
+              "type": "number",
+              "title": "Bore clearance",
+              "default": 0.15,
+              "minimum": 0,
+              "unit": "mm",
+              "description": "Radial clearance added to the internal bore beyond the GL core mid-band.",
+              "x-solidcraft-section": "Fit",
+              "x-solidcraft-help": "https://github.com/gundestrup/solidcraft-DIN168-plugin#fit-and-clearances"
+            },
+            "outer_clearance": {
+              "type": "number",
+              "title": "Bead reduction",
+              "default": 0.15,
+              "minimum": 0,
+              "unit": "mm",
+              "description": "Reduction of the male bead depth below its mid-band (glass-side clearance).",
+              "x-solidcraft-help": "https://github.com/gundestrup/solidcraft-DIN168-plugin#fit-and-clearances"
+            },
+            "inner_starts": {
+              "type": "integer",
+              "title": "Internal starts",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Starts of the internal thread; multi-start repeats the groove.",
+              "x-solidcraft-section": "Starts"
+            },
+            "outer_starts": {
+              "type": "integer",
+              "title": "Male starts",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Starts of the male thread; multi-start repeats the bead."
+            },
+            "name": {
+              "type": "string",
+              "title": "Part name (optional)",
+              "description": "Optional name for the created part."
+            },
+            "height": {
+              "type": "number",
+              "title": "Adapter height",
+              "default": 0,
+              "minimum": 0,
+              "unit": "mm",
+              "description": "Overall height of the ring adapter in mm. 0 derives it from the bead turns. Custom values snap up so the bead ends on a half-turn boundary.",
+              "x-solidcraft-section": "Ring adapter"
+            },
+            "outer_turns": {
+              "type": "number",
+              "title": "Bead turns",
+              "default": 0,
+              "minimum": 0,
+              "description": "Turns of the outer male bead; overrides the mm height when set. 0 = automatic after real glassware: 1.5 turns up to GL45, 2 turns above.",
+              "x-solidcraft-section": "Ring adapter"
+            }
+          },
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Build Ring"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model"
+          }
+        ]
+      },
+      {
+        "name": "build-lid",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "inner_id": {
+              "type": "string",
+              "title": "Internal thread (cap side)",
+              "enum": [
+                "GL8",
+                "GL10",
+                "GL12",
+                "GL14",
+                "GL16",
+                "GL18",
+                "GL20",
+                "GL22",
+                "GL25x3.0",
+                "GL25x3.5",
+                "GL28",
+                "GL32",
+                "GL36",
+                "GL40",
+                "GL45",
+                "GL50",
+                "GL56",
+                "GL63",
+                "GL70",
+                "GL80",
+                "GL90",
+                "GL100",
+                "GL112",
+                "GL125"
+              ],
+              "default": "GL45",
+              "description": "GL size of the internal (cap-side) thread."
+            },
+            "outer_id": {
+              "type": "string",
+              "title": "Male thread (glass-neck side)",
+              "enum": [
+                "GL8",
+                "GL10",
+                "GL12",
+                "GL14",
+                "GL16",
+                "GL18",
+                "GL20",
+                "GL22",
+                "GL25x3.0",
+                "GL25x3.5",
+                "GL28",
+                "GL32",
+                "GL36",
+                "GL40",
+                "GL45",
+                "GL50",
+                "GL56",
+                "GL63",
+                "GL70",
+                "GL80",
+                "GL90",
+                "GL100",
+                "GL112",
+                "GL125"
+              ],
+              "default": "GL32",
+              "description": "GL size of the optional male neck; no neck geometry is built when with_neck is false."
+            },
+            "inner_clearance": {
+              "type": "number",
+              "title": "Bore clearance",
+              "default": 0.15,
+              "minimum": 0,
+              "unit": "mm",
+              "description": "Radial clearance added to the internal bore beyond the GL core mid-band.",
+              "x-solidcraft-section": "Fit",
+              "x-solidcraft-help": "https://github.com/gundestrup/solidcraft-DIN168-plugin#fit-and-clearances"
+            },
+            "outer_clearance": {
+              "type": "number",
+              "title": "Bead reduction",
+              "default": 0.15,
+              "minimum": 0,
+              "unit": "mm",
+              "description": "Reduction of the male bead depth below its mid-band (glass-side clearance).",
+              "x-solidcraft-help": "https://github.com/gundestrup/solidcraft-DIN168-plugin#fit-and-clearances"
+            },
+            "inner_starts": {
+              "type": "integer",
+              "title": "Internal starts",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Starts of the internal thread; multi-start repeats the groove.",
+              "x-solidcraft-section": "Starts"
+            },
+            "outer_starts": {
+              "type": "integer",
+              "title": "Male starts",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Starts of the male thread; multi-start repeats the bead."
+            },
+            "name": {
+              "type": "string",
+              "title": "Part name (optional)",
+              "description": "Optional name for the created part."
+            },
+            "skirt_height": {
+              "type": "number",
+              "title": "Skirt height",
+              "default": 18,
+              "minimum": 6,
+              "unit": "mm",
+              "description": "Internal thread engagement height. The Duran GL32 drawing specifies 21.8 mm; the cap shell height is skirt plus plate.",
+              "x-solidcraft-section": "Lid",
+              "x-solidcraft-help": "https://github.com/gundestrup/solidcraft-DIN168-plugin#din-168-definitions"
+            },
+            "plate_thickness": {
+              "type": "number",
+              "title": "Plate thickness",
+              "default": 3,
+              "minimum": 1,
+              "unit": "mm",
+              "description": "Thickness of the cap's top plate."
+            },
+            "with_neck": {
+              "type": "boolean",
+              "title": "Add male neck",
+              "default": true,
+              "description": "Add the male-threaded outlet neck. Disable for a standalone cap such as the Duran GL32 closure.",
+              "x-solidcraft-section": "Lid"
+            },
+            "opening_diameter": {
+              "type": "number",
+              "title": "Cap opening",
+              "default": 12.75,
+              "minimum": 1,
+              "unit": "mm",
+              "description": "Through-opening in the top plate when the male neck is disabled; ignored when a neck is added.",
+              "x-solidcraft-section": "Lid"
+            },
+            "riser_height": {
+              "type": "number",
+              "title": "Neck height",
+              "default": 0,
+              "minimum": 0,
+              "unit": "mm",
+              "description": "Height of the male-threaded neck above the plate in mm. Used only when a neck is added; 0 derives it from the bead turns. Custom values snap up so the bead ends on a half-turn boundary."
+            },
+            "riser_turns": {
+              "type": "number",
+              "title": "Neck bead turns",
+              "default": 0,
+              "minimum": 0,
+              "description": "Turns of the neck's male bead; used only when a neck is added. Overrides the mm height when set. 0 = automatic after real glassware: 1.5 turns up to GL45, 2 turns above."
+            },
+            "cap_wall": {
+              "type": "number",
+              "title": "Skirt wall",
+              "default": 2.5,
+              "minimum": 1.5,
+              "unit": "mm",
+              "description": "Minimum radial wall outside the actual internal groove root."
+            },
+            "riser_wall": {
+              "type": "number",
+              "title": "Neck wall",
+              "default": 1.5,
+              "minimum": 0.5,
+              "unit": "mm",
+              "description": "Wall thickness of the neck riser, around the through bore; ignored when the neck is disabled."
+            }
+          },
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Build Lid"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model"
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "fuel": 2000000000,
+      "memory_mib": 64,
+      "deadline_ms": 10000,
+      "host_calls": 256
+    }
+  }
+}

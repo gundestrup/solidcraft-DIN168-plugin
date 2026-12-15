@@ -1,0 +1,38 @@
+{
+  "entry": "validate",
+  "description": "GL45 as the lid's male neck on a GL36 cap: DIN 168 bands solve to the expected dims.",
+  "params": {
+    "topology": "lid",
+    "inner_id": "GL36",
+    "outer_id": "GL45",
+    "skirt_height": 18.0
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "ok": true,
+        "topology": "lid",
+        "inner": "GL36",
+        "outer": "GL45",
+        "dimensions": {
+          "outer_core_r": 20.975,
+          "outer_crest_r": 22.175,
+          "outer_pitch": 4.0,
+          "outer_lead": 4.0,
+          "outer_width": 2.7,
+          "outer_depth": 1.2,
+          "outer_d2": 43.5124,
+          "outer_r1": 0.9882,
+          "outer_r2": 0.6,
+          "outer_span": 1.54,
+          "outer_starts": 1,
+          "through_bore_r": 19.475,
+          "riser_height": 9.08,
+          "outer_bead_turns": 1.5,
+          "lid_height": 29.58
+        }
+      }
+    },
+    "tolerance": 0.002
+  }
+}

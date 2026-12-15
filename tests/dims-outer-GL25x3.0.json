@@ -1,0 +1,38 @@
+{
+  "entry": "validate",
+  "description": "GL25x3.0 as the lid's male neck on a GL18 cap: DIN 168 bands solve to the expected dims.",
+  "params": {
+    "topology": "lid",
+    "inner_id": "GL18",
+    "outer_id": "GL25x3.0",
+    "skirt_height": 18.0
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "ok": true,
+        "topology": "lid",
+        "inner": "GL18",
+        "outer": "GL25x3.0",
+        "dimensions": {
+          "outer_core_r": 11.365,
+          "outer_crest_r": 12.225,
+          "outer_pitch": 3.0,
+          "outer_lead": 3.0,
+          "outer_width": 2.025,
+          "outer_depth": 0.86,
+          "outer_d2": 23.8843,
+          "outer_r1": 0.7412,
+          "outer_r2": 0.5,
+          "outer_span": 1.1812,
+          "outer_starts": 1,
+          "through_bore_r": 9.865,
+          "riser_height": 6.863,
+          "outer_bead_turns": 1.5,
+          "lid_height": 27.363
+        }
+      }
+    },
+    "tolerance": 0.002
+  }
+}

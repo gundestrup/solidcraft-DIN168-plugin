@@ -1,0 +1,55 @@
+{
+  "entry": "build-lid",
+  "description": "Hand-calculated GL25x3.5 pitch-3.5 reference; builds both thread profiles on the real kernel.",
+  "params": {
+    "inner_id": "GL25x3.5",
+    "outer_id": "GL25x3.5"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "topology": "lid",
+        "inner": "GL25x3.5",
+        "outer": "GL25x3.5",
+        "dimensions": {
+          "inner_bore_r": 11.595,
+          "inner_groove_root_r": 12.775,
+          "inner_pitch": 3.5,
+          "inner_lead": 3.5,
+          "inner_width": 2.3625,
+          "inner_depth": 1.18,
+          "inner_r1": 0.8647,
+          "inner_r2": 0.5,
+          "inner_span": 1.3521,
+          "outer_core_r": 11.195,
+          "outer_crest_r": 12.225,
+          "outer_pitch": 3.5,
+          "outer_lead": 3.5,
+          "outer_width": 2.3625,
+          "outer_depth": 1.03,
+          "outer_d2": 23.6984,
+          "outer_r1": 0.8647,
+          "outer_r2": 0.5,
+          "outer_span": 1.323,
+          "through_bore_r": 9.695,
+          "cap_outer_diameter": 30.55,
+          "riser_height": 7.897,
+          "lid_height": 28.397
+        }
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "bodies": [
+        {
+          "closed": true,
+          "bbox": {
+            "min": [-15.275, -15.275, 0],
+            "max": [15.275, 15.275, 28.397]
+          }
+        }
+      ]
+    },
+    "tolerance": 0.01
+  }
+}

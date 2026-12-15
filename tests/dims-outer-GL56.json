@@ -1,0 +1,38 @@
+{
+  "entry": "validate",
+  "description": "GL56 as the lid's male neck on a GL50 cap: DIN 168 bands solve to the expected dims.",
+  "params": {
+    "topology": "lid",
+    "inner_id": "GL50",
+    "outer_id": "GL56",
+    "skirt_height": 18.0
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "ok": true,
+        "topology": "lid",
+        "inner": "GL50",
+        "outer": "GL56",
+        "dimensions": {
+          "outer_core_r": 26.45,
+          "outer_crest_r": 27.65,
+          "outer_pitch": 4.0,
+          "outer_lead": 4.0,
+          "outer_width": 2.7,
+          "outer_depth": 1.2,
+          "outer_d2": 54.5124,
+          "outer_r1": 0.9882,
+          "outer_r2": 0.6,
+          "outer_span": 1.54,
+          "outer_starts": 1,
+          "through_bore_r": 24.95,
+          "riser_height": 11.08,
+          "outer_bead_turns": 2.0,
+          "lid_height": 31.58
+        }
+      }
+    },
+    "tolerance": 0.002
+  }
+}

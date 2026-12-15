@@ -1,0 +1,55 @@
+{
+  "entry": "build-lid",
+  "description": "GL45 internal skirt x GL32 male neck cap at defaults: spec dims in the reply and a measured cap radius/height in the model.",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "topology": "lid",
+        "inner": "GL45",
+        "outer": "GL32",
+        "dimensions": {
+          "inner_bore_r": 21.475,
+          "inner_groove_root_r": 22.825,
+          "inner_depth": 1.35,
+          "inner_width": 2.7,
+          "inner_pitch": 4.0,
+          "outer_crest_r": 15.675,
+          "outer_depth": 1.2,
+          "outer_pitch": 4.0,
+          "through_bore_r": 12.975,
+          "cap_skirt_wall": 2.5,
+          "cap_outer_r": 25.325,
+          "cap_outer_diameter": 50.65,
+          "cap_shell_height": 21.0,
+          "skirt_height": 18.0,
+          "plate_thickness": 3.0,
+          "lid_height": 29.581,
+          "outer_bead_turns": 1.5,
+          "riser_height": 9.081
+        }
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "bodies": [
+        {
+          "closed": true,
+          "bbox": {
+            "min": [
+              -25.325,
+              -25.325,
+              0
+            ],
+            "max": [
+              25.325,
+              25.325,
+              29.581
+            ]
+          }
+        }
+      ]
+    },
+    "tolerance": 0.005
+  }
+}

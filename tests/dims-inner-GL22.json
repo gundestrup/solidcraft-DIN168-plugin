@@ -1,0 +1,36 @@
+{
+  "entry": "validate",
+  "description": "GL22 as the lid's internal thread: DIN 168 bands solve to the expected dims.",
+  "params": {
+    "topology": "lid",
+    "inner_id": "GL22",
+    "outer_id": "GL14"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "ok": true,
+        "topology": "lid",
+        "inner": "GL22",
+        "outer": "GL14",
+        "dimensions": {
+          "inner_bore_r": 10.265,
+          "inner_groove_root_r": 11.275,
+          "inner_pitch": 3.0,
+          "inner_lead": 3.0,
+          "inner_width": 2.025,
+          "inner_depth": 1.01,
+          "inner_r1": 0.7412,
+          "inner_r2": 0.5,
+          "inner_span": 1.2194,
+          "inner_starts": 1,
+          "through_bore_r": 4.56,
+          "riser_height": 5.677,
+          "outer_bead_turns": 1.5,
+          "lid_height": 26.177
+        }
+      }
+    },
+    "tolerance": 0.002
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "entry": "validate",
+  "description": "GL16 as the lid's male neck on a GL8 cap: DIN 168 bands solve to the expected dims.",
+  "params": {
+    "topology": "lid",
+    "inner_id": "GL8",
+    "outer_id": "GL16",
+    "skirt_height": 18.0
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "ok": true,
+        "topology": "lid",
+        "inner": "GL8",
+        "outer": "GL16",
+        "dimensions": {
+          "outer_core_r": 7.06,
+          "outer_crest_r": 7.75,
+          "outer_pitch": 2.5,
+          "outer_lead": 2.5,
+          "outer_width": 1.6875,
+          "outer_depth": 0.69,
+          "outer_d2": 15.0703,
+          "outer_r1": 0.6176,
+          "outer_r2": 0.4,
+          "outer_span": 0.9634,
+          "outer_starts": 1,
+          "through_bore_r": 5.56,
+          "riser_height": 5.677,
+          "outer_bead_turns": 1.5,
+          "lid_height": 26.177
+        }
+      }
+    },
+    "tolerance": 0.002
+  }
+}

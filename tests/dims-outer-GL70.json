@@ -1,0 +1,38 @@
+{
+  "entry": "validate",
+  "description": "GL70 as the lid's male neck on a GL63 cap: DIN 168 bands solve to the expected dims.",
+  "params": {
+    "topology": "lid",
+    "inner_id": "GL63",
+    "outer_id": "GL70",
+    "skirt_height": 22.0
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "ok": true,
+        "topology": "lid",
+        "inner": "GL63",
+        "outer": "GL70",
+        "dimensions": {
+          "outer_core_r": 33.25,
+          "outer_crest_r": 34.6,
+          "outer_pitch": 5.0,
+          "outer_lead": 5.0,
+          "outer_width": 3.0,
+          "outer_depth": 1.35,
+          "outer_d2": 67.866,
+          "outer_r1": 1.098,
+          "outer_r2": 0.8,
+          "outer_span": 1.8172,
+          "outer_starts": 1,
+          "through_bore_r": 31.75,
+          "riser_height": 13.635,
+          "outer_bead_turns": 2.0,
+          "lid_height": 38.135
+        }
+      }
+    },
+    "tolerance": 0.002
+  }
+}

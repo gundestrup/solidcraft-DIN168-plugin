@@ -1,0 +1,750 @@
+{
+  "schema": "din168-plugin-catalogue/1",
+  "units": "mm",
+  "hand": "right",
+  "standard": "DIN 168-1",
+  "description": "DIN 168 GL round (knuckle) glass-container thread dimensions. Diameter bands are [max, min] as published. Derived from secondary technical references (BAER Tools gewindebohrer.de DIN 168 table, cross-checked against micro-components.com); not the DIN standard itself. Published anomalies are flagged in `note`; where a value is physically impossible or inconsistent with the DIN profile depth it is corrected by inference, the printed value is kept under `published`, and the note says CORRECTED.",
+  "profile": {
+    "construction": "tangent-arc round profiles: b = P*k, c = b/2, R1 = 0.366*b, R2 tabled per pitch family; internal 30-degree profile uses R1 at the root and R2 transitions, external 60-degree profile uses R2 at the crest and R1 transitions",
+    "k_by_pitch": [
+      [
+        "<=2.0",
+        0.7
+      ],
+      [
+        "<5.0",
+        0.675
+      ],
+      [
+        ">=5.0",
+        0.6
+      ]
+    ],
+    "r2_by_pitch": [
+      [
+        "<=2.0",
+        0.3
+      ],
+      [
+        "<=2.5",
+        0.4
+      ],
+      [
+        "<=3.5",
+        0.5
+      ],
+      [
+        "<=4.0",
+        0.6
+      ],
+      [
+        ">4.0",
+        0.8
+      ]
+    ],
+    "flank_angles_deg": {
+      "male_thread": 60,
+      "internal_thread": 30
+    }
+  },
+  "sizes": [
+    {
+      "id": "GL8",
+      "designation": "GL 8",
+      "nominal": 8,
+      "pitch": 2.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          8.0,
+          7.65
+        ],
+        "core": [
+          6.6,
+          6.25
+        ]
+      },
+      "internal": {
+        "outer": [
+          8.3,
+          8.1
+        ],
+        "core": [
+          6.9,
+          6.7
+        ]
+      }
+    },
+    {
+      "id": "GL10",
+      "designation": "GL 10",
+      "nominal": 10,
+      "pitch": 2.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          10.0,
+          9.65
+        ],
+        "core": [
+          8.6,
+          8.25
+        ]
+      },
+      "internal": {
+        "outer": [
+          10.3,
+          10.1
+        ],
+        "core": [
+          8.9,
+          8.7
+        ]
+      }
+    },
+    {
+      "id": "GL12",
+      "designation": "GL 12",
+      "nominal": 12,
+      "pitch": 2.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          12.0,
+          11.65
+        ],
+        "core": [
+          10.6,
+          10.25
+        ]
+      },
+      "internal": {
+        "outer": [
+          12.3,
+          12.1
+        ],
+        "core": [
+          10.9,
+          10.7
+        ]
+      }
+    },
+    {
+      "id": "GL14",
+      "designation": "GL 14",
+      "nominal": 14,
+      "pitch": 2.5,
+      "starts": 1,
+      "male": {
+        "outer": [
+          14.0,
+          13.6
+        ],
+        "core": [
+          12.32,
+          11.92
+        ]
+      },
+      "internal": {
+        "outer": [
+          14.35,
+          14.1
+        ],
+        "core": [
+          12.67,
+          12.42
+        ]
+      }
+    },
+    {
+      "id": "GL16",
+      "designation": "GL 16",
+      "nominal": 16,
+      "pitch": 2.5,
+      "starts": 1,
+      "male": {
+        "outer": [
+          16.0,
+          15.6
+        ],
+        "core": [
+          14.32,
+          13.92
+        ]
+      },
+      "internal": {
+        "outer": [
+          16.35,
+          16.1
+        ],
+        "core": [
+          14.67,
+          14.42
+        ]
+      }
+    },
+    {
+      "id": "GL18",
+      "designation": "GL 18",
+      "nominal": 18,
+      "pitch": 3.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          18.0,
+          17.5
+        ],
+        "core": [
+          15.98,
+          15.48
+        ]
+      },
+      "internal": {
+        "outer": [
+          18.4,
+          18.1
+        ],
+        "core": [
+          16.38,
+          16.08
+        ]
+      }
+    },
+    {
+      "id": "GL20",
+      "designation": "GL 20",
+      "nominal": 20,
+      "pitch": 3.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          20.0,
+          19.5
+        ],
+        "core": [
+          17.98,
+          17.48
+        ]
+      },
+      "internal": {
+        "outer": [
+          20.4,
+          20.1
+        ],
+        "core": [
+          18.38,
+          18.08
+        ]
+      }
+    },
+    {
+      "id": "GL22",
+      "designation": "GL 22",
+      "nominal": 22,
+      "pitch": 3.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          22.0,
+          21.5
+        ],
+        "core": [
+          19.98,
+          19.48
+        ]
+      },
+      "internal": {
+        "outer": [
+          22.4,
+          22.1
+        ],
+        "core": [
+          20.38,
+          20.08
+        ]
+      }
+    },
+    {
+      "id": "GL25x3.0",
+      "designation": "GL 25",
+      "nominal": 25,
+      "pitch": 3.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          25.0,
+          24.5
+        ],
+        "core": [
+          22.98,
+          22.48
+        ]
+      },
+      "internal": {
+        "outer": [
+          25.4,
+          25.1
+        ],
+        "core": [
+          23.38,
+          23.08
+        ]
+      }
+    },
+    {
+      "id": "GL25x3.5",
+      "designation": "GL 25",
+      "nominal": 25,
+      "pitch": 3.5,
+      "starts": 1,
+      "male": {
+        "outer": [
+          25.0,
+          24.5
+        ],
+        "core": [
+          22.64,
+          22.14
+        ]
+      },
+      "internal": {
+        "outer": [
+          25.4,
+          25.1
+        ],
+        "core": [
+          23.04,
+          22.74
+        ]
+      }
+    },
+    {
+      "id": "GL28",
+      "designation": "GL 28",
+      "nominal": 28,
+      "pitch": 3.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          28.0,
+          27.5
+        ],
+        "core": [
+          25.98,
+          25.48
+        ]
+      },
+      "internal": {
+        "outer": [
+          28.4,
+          28.1
+        ],
+        "core": [
+          26.38,
+          26.08
+        ]
+      },
+      "comment": "Chromsystems®, Recipe®, 500 ml Puffer from Sigma®"
+    },
+    {
+      "id": "GL32",
+      "designation": "GL 32",
+      "nominal": 32,
+      "pitch": 4.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          32.0,
+          31.3
+        ],
+        "core": [
+          29.3,
+          28.6
+        ]
+      },
+      "internal": {
+        "outer": [
+          32.55,
+          32.15
+        ],
+        "core": [
+          29.85,
+          29.45
+        ]
+      },
+      "comment": "For containers of the brand Duran®"
+    },
+    {
+      "id": "GL36",
+      "designation": "GL 36",
+      "nominal": 36,
+      "pitch": 4.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          36.0,
+          35.3
+        ],
+        "core": [
+          33.3,
+          32.6
+        ]
+      },
+      "internal": {
+        "outer": [
+          36.55,
+          36.15
+        ],
+        "core": [
+          33.85,
+          33.45
+        ]
+      }
+    },
+    {
+      "id": "GL40",
+      "designation": "GL 40",
+      "nominal": 40,
+      "pitch": 4.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          40.0,
+          39.3
+        ],
+        "core": [
+          37.3,
+          36.6
+        ]
+      },
+      "internal": {
+        "outer": [
+          40.55,
+          40.15
+        ],
+        "core": [
+          37.85,
+          37.45
+        ]
+      },
+      "comment": "For containers of the brand Merck®"
+    },
+    {
+      "id": "GL45",
+      "designation": "GL 45",
+      "nominal": 45,
+      "pitch": 4.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          45.0,
+          44.3
+        ],
+        "core": [
+          42.3,
+          41.6
+        ]
+      },
+      "internal": {
+        "outer": [
+          45.55,
+          45.15
+        ],
+        "core": [
+          42.85,
+          42.45
+        ]
+      },
+      "comment": "The most common thread for laboratory glass bottles"
+    },
+    {
+      "id": "GL50",
+      "designation": "GL 50",
+      "nominal": 50,
+      "pitch": 4.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          50.0,
+          49.2
+        ],
+        "core": [
+          47.3,
+          46.5
+        ]
+      },
+      "internal": {
+        "outer": [
+          50.8,
+          50.3
+        ],
+        "core": [
+          48.1,
+          47.6
+        ]
+      }
+    },
+    {
+      "id": "GL56",
+      "designation": "GL 56",
+      "nominal": 56,
+      "pitch": 4.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          56.0,
+          55.2
+        ],
+        "core": [
+          53.3,
+          52.5
+        ]
+      },
+      "internal": {
+        "outer": [
+          56.8,
+          56.3
+        ],
+        "core": [
+          54.1,
+          53.6
+        ]
+      },
+      "published": {
+        "male.core": [
+          53.3,
+          52.6
+        ]
+      },
+      "note": "CORRECTED: BAER/micro-components print the male core band as 53.3-52.6; the DIN 168 table (ModelsCAD) gives d1 = 53.3 with tolerance 0/-0.8, i.e. 53.3-52.5 (same tolerance as GL50)."
+    },
+    {
+      "id": "GL63",
+      "designation": "GL 63",
+      "nominal": 63,
+      "pitch": 5.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          63.0,
+          62.0
+        ],
+        "core": [
+          60.0,
+          59.0
+        ]
+      },
+      "internal": {
+        "outer": [
+          64.0,
+          63.4
+        ],
+        "core": [
+          61.0,
+          60.4
+        ]
+      }
+    },
+    {
+      "id": "GL70",
+      "designation": "GL 70",
+      "nominal": 70,
+      "pitch": 5.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          70.0,
+          69.0
+        ],
+        "core": [
+          67.0,
+          66.0
+        ]
+      },
+      "internal": {
+        "outer": [
+          71.0,
+          70.4
+        ],
+        "core": [
+          68.0,
+          67.4
+        ]
+      }
+    },
+    {
+      "id": "GL80",
+      "designation": "GL 80",
+      "nominal": 80,
+      "pitch": 5.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          80.0,
+          79.0
+        ],
+        "core": [
+          77.0,
+          76.0
+        ]
+      },
+      "internal": {
+        "outer": [
+          81.0,
+          80.4
+        ],
+        "core": [
+          78.0,
+          77.4
+        ]
+      }
+    },
+    {
+      "id": "GL90",
+      "designation": "GL 90",
+      "nominal": 90,
+      "pitch": 5.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          90.0,
+          89.0
+        ],
+        "core": [
+          87.0,
+          86.0
+        ]
+      },
+      "internal": {
+        "outer": [
+          91.0,
+          90.4
+        ],
+        "core": [
+          88.0,
+          87.4
+        ]
+      }
+    },
+    {
+      "id": "GL100",
+      "designation": "GL 100",
+      "nominal": 100,
+      "pitch": 5.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          100.0,
+          98.8
+        ],
+        "core": [
+          97.0,
+          95.8
+        ]
+      },
+      "internal": {
+        "outer": [
+          101.0,
+          100.4
+        ],
+        "core": [
+          98.0,
+          97.4
+        ]
+      },
+      "published": {
+        "male.outer": [
+          100.0,
+          89.8
+        ]
+      },
+      "note": "CORRECTED: both source tables print the male outer band as 100.0-89.8, which puts the outer mid below the core mid (negative thread depth). Modelled as 100.0-98.8 (1.2 mm band like GL112/GL125; gives the DIN depth c = b/2 = 1.5 mm). Confirmed by the DIN table's tolerance column (d: 0/-1.2 for GL100-GL125, ModelsCAD DIN 168 table), not by the printed value."
+    },
+    {
+      "id": "GL112",
+      "designation": "GL 112",
+      "nominal": 112,
+      "pitch": 5.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          112.0,
+          110.8
+        ],
+        "core": [
+          109.0,
+          107.8
+        ]
+      },
+      "internal": {
+        "outer": [
+          113.0,
+          112.4
+        ],
+        "core": [
+          110.0,
+          109.4
+        ]
+      },
+      "published": {
+        "male.core": [
+          109.0,
+          108.8
+        ]
+      },
+      "note": "CORRECTED: both source tables print the male core band as 109.0-108.8 (0.2 mm wide, depth 1.25 mm instead of the DIN c = b/2 = 1.5 mm). Modelled as 109.0-107.8: the DIN table (ModelsCAD) gives d1 = 109 with tolerance 0/-1.2 for GL100-GL125."
+    },
+    {
+      "id": "GL125",
+      "designation": "GL 125",
+      "nominal": 125,
+      "pitch": 5.0,
+      "starts": 1,
+      "male": {
+        "outer": [
+          125.0,
+          123.8
+        ],
+        "core": [
+          122.0,
+          120.8
+        ]
+      },
+      "internal": {
+        "outer": [
+          126.0,
+          125.4
+        ],
+        "core": [
+          123.0,
+          122.4
+        ]
+      }
+    }
+  ],
+  "sources": {
+    "standard": {
+      "id": "DIN 168-1:1998-04",
+      "title": "Knuckle threads - Part 1: Especially for glass containers; thread sizes",
+      "url": "https://www.dinmedia.de/en/standard/din-168-1/3361471",
+      "doi": "10.31030/7432144",
+      "note": "The standard itself; not reproduced here."
+    },
+    "tables": [
+      {
+        "publisher": "BAER Tools GmbH",
+        "url": "https://www.gewindebohrer.de/en/service/thread-standards/round-thread-din-168"
+      },
+      {
+        "publisher": "micro-components.com",
+        "url": "https://micro-components.com/resources/threads/knuckle-thread-din-168/",
+        "note": "agrees row-for-row with BAER"
+      },
+      {
+        "publisher": "ModelsCAD",
+        "url": "https://modelscad.com/thread/thread-single-page-eng",
+        "note": "DIN 168 table as basic size + tolerance, plus b, c, d2, R1, R2 max, k; used to correct GL56/GL100/GL112 and confirm R1/R2/k. SCAT Europe container-thread guide independently agrees for GL28/32/40/45 male bands."
+      }
+    ]
+  }
+}
