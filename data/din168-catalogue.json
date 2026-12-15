@@ -3,7 +3,7 @@
   "units": "mm",
   "hand": "right",
   "standard": "DIN 168-1",
-  "description": "DIN 168 GL round (knuckle) glass-container thread dimensions. Diameter bands are [max, min] as published. Derived from secondary technical references (BAER Tools gewindebohrer.de DIN 168 table, cross-checked against micro-components.com); not the DIN standard itself. Published anomalies are flagged in `note`; where a value is physically impossible or inconsistent with the DIN profile depth it is corrected by inference, the printed value is kept under `published`, and the note says CORRECTED.",
+  "description": "DIN 168 GL round (knuckle) glass-container thread dimensions. Diameter bands are [max, min] as published. Derived from secondary technical references (BAER Tools gewindebohrer.de DIN 168 table, cross-checked against micro-components.com, ModelsCAD and SCAT; plausibility-checked against the StenM GL threads generator on Printables); not the DIN standard itself. Published anomalies are flagged in `note`; where a value is physically impossible or inconsistent with the DIN profile depth it is corrected by inference, the printed value is kept under `published`, and the note says CORRECTED.",
   "profile": {
     "construction": "tangent-arc round profiles: b = P*k, c = b/2, R1 = 0.366*b, R2 tabled per pitch family; internal 30-degree profile uses R1 at the root and R2 transitions, external 60-degree profile uses R2 at the crest and R1 transitions",
     "k_by_pitch": [
@@ -742,8 +742,13 @@
       },
       {
         "publisher": "ModelsCAD",
-        "url": "https://modelscad.com/thread/thread-single-page-eng",
+        "url": "https://modelscad.com/thread/thread-page26-eng",
         "note": "DIN 168 table as basic size + tolerance, plus b, c, d2, R1, R2 max, k; used to correct GL56/GL100/GL112 and confirm R1/R2/k. SCAT Europe container-thread guide independently agrees for GL28/32/40/45 male bands."
+      },
+      {
+        "publisher": "StenM, GL threads generator (Printables, GPL v3)",
+        "url": "https://www.printables.com/model/533893-gl-threads-generator",
+        "note": "Print-tuned GL14/18/25/32/45/80 models; cross-check only (pitches match for GL14-GL32; GL45 4.3 and GL80K 5.4 are print tweaks; Duran GL80 has 3 starts at 5 mm). No data or code copied."
       }
     ]
   }

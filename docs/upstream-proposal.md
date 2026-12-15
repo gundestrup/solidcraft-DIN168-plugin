@@ -76,9 +76,9 @@ lip seal, Ø21 step.
 
 | Item | State |
 | --- | --- |
-| Plugin builds, passes `plugin check` and 63 real-kernel cases | Done |
+| Plugin builds, passes `plugin check` and 66 real-kernel cases | Done |
 | Internal profile and diameters vs. Duran drawing | Done |
-| Diameters/pitches vs. BAER, micro-components, ModelsCAD, SCAT | Done (secondary sources; GL56/GL100/GL112 corrected from the tolerance columns) |
+| Diameters/pitches vs. BAER, micro-components, ModelsCAD, SCAT, StenM's Printables generator (plausibility only, GPL v3, nothing copied) | Done (secondary sources; GL56/GL100/GL112 corrected from the tolerance columns) |
 | Built geometry measured against the specification (diameters, lead, hand) | Done — `scripts/measure_built_parts.py`, see README |
 | Verify catalogue against DIN 168-1 itself | Not possible here (paid standard). Stated plainly in README/NOTICE/catalogue; ask a maintainer or the reviewer with access to confirm |
 | Male (bead) crest/foot radii: R2/R1 or R1/R2 | **Open, documented** — README "Verification status"; resolve with a measured part or DIN 168-1 |

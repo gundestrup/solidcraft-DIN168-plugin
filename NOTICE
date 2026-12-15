@@ -24,6 +24,12 @@ columns (ModelsCAD reproduction), with the printed value kept under
   cross-checked row-for-row against
              https://micro-components.com/resources/threads/knuckle-thread-din-168/
 
+  ModelsCAD  https://modelscad.com/thread/thread-page26-eng
+             (tolerance columns; basis of the three corrections)
+  GL threads generator by StenM (GPL v3), used only to cross-check dimensions
+             and pitches; no code or geometry was copied:
+             https://www.printables.com/model/533893-gl-threads-generator
+
 DIN is a registered trademark of DIN Deutsches Institut fuer Normung e.V.
 This project is not affiliated with, endorsed or certified by DIN.
 Generated models are dimensionally faithful to the cited secondary sources;

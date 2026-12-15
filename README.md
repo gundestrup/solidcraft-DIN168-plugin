@@ -114,7 +114,8 @@ groove sweep.
 
 ### Duran GL32 cap reference
 
-`DURAN 292391907.pdf` is the dimensional reference for the cap side. Its
+`DURAN 292391907.pdf` (not in this repo; it lives in the research repo
+`tools/DIN168-3d`) is the dimensional reference for the cap side. Its
 GL32 drawing specifies four starts at 4 mm pitch, 21.8 mm of female thread
 engagement, a 24 mm overall cap shell, a 38.2 ± 0.3 mm barrel dimension,
 a 40.9 ± 0.2 mm maximum envelope and a 12.75 mm opening. The shell height
@@ -269,6 +270,18 @@ builds warn.
   the tolerance columns of the DIN 168 table as reproduced by ModelsCAD;
   GL28/32/40/45 also match SCAT's measured values. None of these is DIN
   168-1 itself.
+- **Cross-check with a third-party generator:** the
+  [GL threads generator on Printables](https://www.printables.com/model/533893-gl-threads-generator) (StenM, GPL v3, tuned for FDM
+  printing) defines GL14, GL18, GL25, GL32, GL45 and GL80 in its SCAD source.
+  Its pitches equal the catalogue's for GL14–GL32; its crest diameters are
+  within 0.1–0.3 mm of the bands; its core diameters differ from the
+  bands by up to ~0.2 mm in both directions and its internal bores are
+  0.3–0.65 mm wide for print clearance. Two pitches are print-tuned (GL45
+  4.3 instead of 4, GL80K 5.4 instead of 5), and it models Duran GL80 with
+  3 starts at 5 mm pitch (lead 15, set `inner_starts: 3`) against the
+  catalogue's single start. Nothing in it contradicts the catalogue; it is a
+  plausibility check, not a dimensional authority, and no code or geometry
+  was taken from it.
 - **Male (bead) profile: unverified.** The plugin puts the small radius R2
   on the bead crest and R1 on the transitions at the core. The ModelsCAD
   figure and the original Python generator suggest the opposite (R1 at the
@@ -293,7 +306,7 @@ constraints that construction relies on.
 **From a release** (once published): in **Preferences › Plugins** choose
 **Install from URL…**, paste `gundestrup/solidcraft-DIN168-plugin` (or
 `https://github.com/gundestrup/solidcraft-DIN168-plugin`, optionally
-`/releases/tag/v0.1.0`), and review the package. New releases are then
+`/releases/tag/v0.2.0`), and review the package. New releases are then
 offered in-app automatically (the manifest's `updates.github`).
 
 **From source**: build the release package, then install
@@ -308,7 +321,9 @@ scripts/build.sh
 Requires the stable Rust toolchain with `wasm32-unknown-unknown` and
 `wasm-tools` (`brew install rustup wasm-tools`).
 
-Verified with SolidCraft 0.61.0 (`min_host_version`); see `CHANGELOG.md`.
+Requires SolidCraft 0.61.0 or newer (`min_host_version`). The 0.2.0 test
+suite ran on 0.65.0 (see the badge above and `CHANGELOG.md`); 0.61–0.64 were
+not re-run for this release.
 
 ## Develop
 
@@ -317,7 +332,7 @@ scripts/lint.sh     # rustfmt, clippy -D warnings, shellcheck, markdownlint
 scripts/build.sh    # wasm component -> dist/din168/ + dist/din168.zip
 scripts/check.sh    # solidcraft-cli plugin check dist/din168
 scripts/test.sh     # plugin suite + Duran hole/plate geometry check
-scripts/release.sh v0.1.0   # verify + publish a GitHub release
+scripts/release.sh v0.2.0   # verify + publish a GitHub release
 cargo test          # host-side unit tests (profile/plan math)
 cargo run --release --bin dump_plan -- lid GL45 GL32 \
   | solidcraft-cli eval /dev/stdin --quiet          # fast geometry probe
@@ -343,6 +358,12 @@ depth, and position with `inspect.holes`.
   — BAER Tools' published dimension table (secondary source).
 - [Knuckle Thread DIN 168](https://micro-components.com/resources/threads/knuckle-thread-din-168/)
   — micro-components' table, agrees row-for-row with BAER's.
+- [GL threads generator](https://www.printables.com/model/533893-gl-threads-generator)
+  — StenM's printable GL thread models (GPL v3), used only to cross-check
+  dimensions and pitches.
+- [ModelsCAD DIN 168](https://modelscad.com/thread/thread-page26-eng)
+  — the table as basic size + tolerance; used for the GL56/GL100/GL112
+  corrections.
 - [SolidCraft plugins](https://github.com/tangency-labs/solidcraft/blob/main/docs/plugins.md)
   and the [plugin writing guide](https://github.com/tangency-labs/solidcraft/blob/main/docs/book/src/dev/plugins.md)
   — the plugin contract this is built against.

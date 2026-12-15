@@ -49,6 +49,9 @@ version is also published as a README badge, restamped by `scripts/test.sh`.
 
 ### Added
 
+- Cross-check against StenM's GL threads generator on Printables
+  (GPL v3; dimensions and pitches only, nothing copied) recorded in the
+  README, NOTICE and catalogue `sources`; no catalogue value changed.
 - `build-lid` can omit the male neck with `with_neck: false`; the standalone
   cap uses `opening_diameter`. The existing neck-on default is unchanged.
 - The real-kernel Duran GL32 regression now distinguishes the 38.2 mm barrel
