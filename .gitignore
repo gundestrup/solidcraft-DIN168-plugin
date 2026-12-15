@@ -5,3 +5,4 @@
 /.devin/skills/
 __pycache__/
 *.pyc
+gl-threads-generator-model_files/
