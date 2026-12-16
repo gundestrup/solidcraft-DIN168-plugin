@@ -106,6 +106,23 @@ def designs():
         ("lid", "build-lid", {"inner_id": "GL45", "outer_id": "GL32"},
          [("lid", None, {"view": "iso"}),
           ("lid-section", section_on_axis, {"view": "front"})]),
+        ("cap-GL125", "build-lid", {
+            "inner_id": "GL125",
+            "with_neck": False,
+            "opening_diameter": 40,
+            "skirt_height": 22,
+        }, [
+            ("cap-GL125", None, {"view": "iso"}),
+            ("cap-GL125-section", section_on_axis, {"view": "front"}),
+        ]),
+        ("cap-GL45-closed", "build-lid", {
+            "inner_id": "GL45",
+            "with_neck": False,
+            "opening_diameter": 0,
+        }, [
+            ("cap-GL45-closed", None, {"view": "iso"}),
+            ("cap-GL45-closed-section", section_on_axis, {"view": "front"}),
+        ]),
         ("duran-cap", "build-lid", {
             "inner_id": "GL32",
             "inner_starts": 4,

@@ -25,8 +25,11 @@ else
 fi
 
 python3 -m py_compile \
+  scripts/check_parametric_rebuild.py \
   scripts/check_duran_geometry.py \
   scripts/gen_dimension_cases.py \
+  scripts/make_annotated.py \
+  scripts/make_examples.py \
   scripts/make_images.py \
   scripts/measure_built_parts.py
 

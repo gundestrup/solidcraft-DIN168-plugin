@@ -1,9 +1,9 @@
 {
   "id": "din168",
   "name": "DIN 168 Glass Threads",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Builds parametric DIN 168 GL round-thread parts: ring adapters and cap/lid adapters for laboratory glassware.",
-  "min_host_version": "0.65.0",
+  "min_host_version": "0.66.0",
   "updates": {
     "github": "gundestrup/solidcraft-DIN168-plugin"
   },
@@ -214,9 +214,9 @@
               "type": "number",
               "title": "Cap opening",
               "default": 12.75,
-              "minimum": 1,
+              "minimum": 0,
               "unit": "mm",
-              "description": "Through-opening in the top plate when the male neck is disabled; ignored when a neck is added.",
+              "description": "Through-opening in the top plate when the male neck is disabled; 0 leaves the top plate closed (a solid cap). Ignored when a neck is added.",
               "x-solidcraft-section": "Lid"
             },
             "riser_height": {
@@ -536,9 +536,9 @@
               "type": "number",
               "title": "Cap opening",
               "default": 12.75,
-              "minimum": 1,
+              "minimum": 0,
               "unit": "mm",
-              "description": "Through-opening in the top plate when the male neck is disabled; ignored when a neck is added.",
+              "description": "Through-opening in the top plate when the male neck is disabled; 0 leaves the top plate closed (a solid cap). Ignored when a neck is added.",
               "x-solidcraft-section": "Lid"
             },
             "riser_height": {
