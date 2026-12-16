@@ -1,9 +1,9 @@
 {
   "id": "din168",
   "name": "DIN 168 Glass Threads",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Builds parametric DIN 168 GL round-thread parts: ring adapters and cap/lid adapters for laboratory glassware.",
-  "min_host_version": "0.65.0",
+  "min_host_version": "0.66.0",
   "updates": {
     "github": "gundestrup/solidcraft-DIN168-plugin"
   },

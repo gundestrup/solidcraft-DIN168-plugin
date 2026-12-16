@@ -332,7 +332,7 @@ constraints that construction relies on.
 **From a release** (once published): in **Preferences › Plugins** choose
 **Install from URL…**, paste `gundestrup/solidcraft-DIN168-plugin` (or
 `https://github.com/gundestrup/solidcraft-DIN168-plugin`, optionally
-`/releases/tag/v0.2.0`), and review the package. New releases are then
+`/releases/tag/v0.3.0`), and review the package. New releases are then
 offered in-app automatically (the manifest's `updates.github`).
 
 **From source**: build the release package, then install
@@ -347,7 +347,7 @@ scripts/build.sh
 Requires the stable Rust toolchain with `wasm32-unknown-unknown` and
 `wasm-tools` (`brew install rustup wasm-tools`).
 
-Requires SolidCraft 0.65.0 or newer (`min_host_version`), the host the 0.2.0
+Requires SolidCraft 0.66.0 or newer (`min_host_version`), the host the 0.3.0
 test suite ran on (see the badge above and `CHANGELOG.md`).
 
 ## Develop
@@ -357,7 +357,7 @@ scripts/lint.sh     # rustfmt, clippy -D warnings, shellcheck, markdownlint
 scripts/build.sh    # wasm component -> dist/din168/ + dist/din168.zip
 scripts/check.sh    # solidcraft-cli plugin check dist/din168
 scripts/test.sh     # plugin suite + Duran hole/plate geometry check
-scripts/release.sh v0.2.0   # verify + publish a GitHub release
+scripts/release.sh v0.3.0   # verify + publish a GitHub release
 cargo test          # host-side unit tests (profile/plan math)
 cargo run --release --bin dump_plan -- lid GL45 GL32 \
   | solidcraft-cli eval /dev/stdin --quiet          # fast geometry probe

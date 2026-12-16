@@ -5,7 +5,10 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html);
 the GitHub release notes for each tag mirror its section.
 
-## [Unreleased]
+## [0.3.0] — 2026-12-16
+
+Verified with SolidCraft 0.66.0 (68 plugin cases, the Duran opening check and
+the parametric-rebuild check).
 
 ### Added
 
@@ -20,6 +23,8 @@ the GitHub release notes for each tag mirror its section.
 
 ### Changed
 
+- `min_host_version` raised from 0.65.0 to 0.66.0, the host this release's
+  suite ran on.
 - The minimum lid skirt is two pitches (was 4.25). The old limit only masked
   the groove-endpoint bug fixed in 0.2.0; caps now build down to one pitch on
   the kernel, adapters at two.
