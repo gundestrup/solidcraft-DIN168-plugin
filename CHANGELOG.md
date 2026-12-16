@@ -18,8 +18,10 @@ version is also published as a README badge, restamped by `scripts/test.sh`.
 
 ### Changed — licence
 
-- Dual-licensed `MIT OR Apache-2.0` (adds `LICENSE-APACHE`), matching
-  SolidCraft's own contribution terms.
+- 0.2.0 was published as `MIT OR Apache-2.0`; the Workshop accepts only a
+  single SPDX id that matches GitHub's detected licence file, so the project
+  is now plain `MIT` (`LICENSE`; `LICENSE-APACHE` removed). Copies already
+  obtained under 0.2.0 keep their dual terms.
 
 ### Known limitations
 

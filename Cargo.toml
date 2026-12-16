@@ -4,7 +4,7 @@ name = "din168"
 version = "0.2.0"
 edition = "2021"
 publish = false
-license = "MIT OR Apache-2.0"
+license = "MIT"
 description = "SolidCraft command plugin building parametric DIN 168 GL round-thread parts"
 
 [dependencies]

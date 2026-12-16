@@ -203,7 +203,7 @@ this over once a `solidcraft-cli` binary is available there —
 
 - Entry names: kebab-case, **no underscores** (`build-ring`, not
   `build_ring`). Entries surface as MCP tools `din168.<entry>`.
-- Licence: MIT (`LICENSE-MIT`, see `NOTICE` for provenance — the parent
+- Licence: MIT (`LICENSE`, a single SPDX id as the Workshop requires, see `NOTICE` for provenance — the parent
   `DIN168-3d` repo is AGPL and is not copied from directly; geometry was
   re-derived from the published DIN 168 dimension tables).
 - Keep the crate dependency-light: serde + serde_json + wit-bindgen only.
