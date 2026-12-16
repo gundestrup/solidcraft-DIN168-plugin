@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # file name, topology, inner id, outer id, parameters
 EXAMPLES = [
     ("cap-GL45", "lid", "GL45", "GL45", {"with_neck": False, "opening_diameter": 20}),
+    ("cap-GL45-closed", "lid", "GL45", "GL45", {"with_neck": False, "opening_diameter": 0}),
     ("adapter-GL45-to-GL32", "lid", "GL45", "GL32", {}),
     ("ring-GL36-GL45", "ring", "GL36", "GL45", {}),
     ("cap-GL125", "lid", "GL125", "GL125",

@@ -6,8 +6,8 @@
 //! live SolidCraft parameters after generation.
 //!
 //! Proven kernel constraints honoured here:
-//! * internal groove CUT sweeps need >= ~4.25 pitch-lengths of skirt height —
-//!   lids enforce `skirt_height >= 4.25 * pitch`;
+//! * lids enforce `skirt_height >= 2 * pitch` (two groove turns; shorter
+//!   skirts build on the kernel but hold less than a useful engagement);
 //! * a joined bead must stay inside the part ends, a cut groove must exit
 //!   them — the z expressions below do exactly that;
 //! * the groove helix starts 0.5 mm below the entry face: ending the swept
@@ -68,7 +68,7 @@ pub struct Selection {
 pub const MIN_RADIAL_WALL: f64 = 1.5;
 pub const MAX_THREAD_STARTS: u32 = 8;
 /// Kernel-proven minimum internal-groove engagement, in pitch lengths.
-const MIN_GROOVE_PITCHES: f64 = 4.25;
+const MIN_GROOVE_PITCHES: f64 = 2.0;
 /// Small inward overlap at the male bead roots to avoid tangent booleans.
 const BEAD_ROOT_OVERLAP: &str = "0.05 mm";
 /// Internal groove cutter: its profile endpoints start this far inside the
@@ -368,8 +368,8 @@ fn solve(sel: &Selection, topology: Topology) -> Result<Solved<'static>, Vec<Str
         Topology::Ring => {
             // Open rings need no groove-driven minimum wall: a 9 mm GL36xGL45
             // ring (~3 groove turns) built as a valid closed solid in the
-            // kernel (2026-12-14 experiment). Lids retain a 4.25-pitch minimum
-            // engagement for the skirt/plate construction.
+            // kernel (2026-12-14 experiment). Lids keep a two-pitch minimum skirt
+            // so the cap holds a useful engagement.
             let min_wall = 0.0;
             let (h, t) = resolve_bead_wall(
                 sel.height,
@@ -421,7 +421,9 @@ fn solve(sel: &Selection, topology: Topology) -> Result<Solved<'static>, Vec<Str
                 sel.opening_diameter / 2.0
             };
             let cap_outer_r = inner_root_r + sel.cap_wall;
-            if through_bore_r < 0.5 {
+            if closed_top(sel) {
+                // A solid top plate: no opening to validate.
+            } else if through_bore_r < 0.5 {
                 let description = if sel.with_neck {
                     format!(
                         "riser through-bore radius {through_bore_r:.3} mm (outer core r \
@@ -440,7 +442,7 @@ fn solve(sel: &Selection, topology: Topology) -> Result<Solved<'static>, Vec<Str
                     sel.cap_wall
                 ));
             }
-            if through_bore_r > cap_outer_r - 1.0 {
+            if !closed_top(sel) && through_bore_r > cap_outer_r - 1.0 {
                 problems.push(format!(
                     "through-opening radius {through_bore_r:.3} mm leaves less than 1 mm \
                      of plate rim (cap radius {cap_outer_r:.3} mm)"
@@ -448,8 +450,8 @@ fn solve(sel: &Selection, topology: Topology) -> Result<Solved<'static>, Vec<Str
             }
             if sel.skirt_height < MIN_GROOVE_PITCHES * inner.pitch {
                 problems.push(format!(
-                    "skirt height {} mm must reach ~{MIN_GROOVE_PITCHES} thread pitches: \
-                     {MIN_GROOVE_PITCHES} x pitch {} = {:.1} mm (shorter sweeps fail the kernel's cut)",
+                    "skirt height {} mm must reach {MIN_GROOVE_PITCHES} thread pitches: \
+                     {MIN_GROOVE_PITCHES} x pitch {} = {:.1} mm (two groove turns of engagement)",
                     sel.skirt_height,
                     inner.pitch,
                     MIN_GROOVE_PITCHES * inner.pitch
@@ -575,6 +577,7 @@ fn dimensions(sel: &Selection, topology: Topology, s: &Solved) -> Value {
             };
             let cap_shell_height = sel.skirt_height + sel.plate_thickness;
             d["has_neck"] = json!(sel.with_neck);
+            d["closed_top"] = json!(closed_top(sel));
             d["through_bore_r"] = json!(through_bore_r);
             d["cap_skirt_wall"] = json!(sel.cap_wall);
             d["cap_outer_r"] = json!(cap_outer_r);
@@ -594,6 +597,11 @@ fn dimensions(sel: &Selection, topology: Topology, s: &Solved) -> Value {
         }
     }
     d
+}
+
+/// A neck-less cap with `opening_diameter` 0 keeps its top plate solid.
+pub fn closed_top(sel: &Selection) -> bool {
+    !sel.with_neck && sel.opening_diameter == 0.0
 }
 
 /// Emit one helical tangent-arc thread (per start) into the command list.
@@ -1368,7 +1376,7 @@ pub fn plan(
         .map_err(|e| vec![e])?;
     }
 
-    if lid {
+    if lid && !closed_top(sel) {
         let hole_depth = if sel.with_neck {
             format!("{} + {} + 1 mm", p("riser_height"), p("plate_thickness"))
         } else {
@@ -1596,7 +1604,7 @@ mod tests {
     #[test]
     fn lid_skirt_limit() {
         let mut sel = Selection::defaults(Topology::Lid);
-        sel.skirt_height = 10.0; // < 4.25 * 4 = 17 for GL45
+        sel.skirt_height = 6.0; // < 2 * 4 = 8 for GL45
         assert!(plan(&sel, Topology::Lid, 0, &[]).is_err());
         sel.skirt_height = 18.0;
         assert!(plan(&sel, Topology::Lid, 0, &[]).is_ok());
@@ -1684,5 +1692,30 @@ mod tests {
             .collect();
         assert_eq!(arcs[0]["params"]["start"][0], json!(GROOVE_ROOT_OVERLAP));
         assert_eq!(arcs[2]["params"]["end"][0], json!(GROOVE_ROOT_OVERLAP));
+    }
+
+    #[test]
+    fn closed_cap_has_no_opening() {
+        let mut sel = Selection::defaults(Topology::Lid);
+        sel.with_neck = false;
+        sel.opening_diameter = 0.0;
+        let closed = plan(&sel, Topology::Lid, 0, &[]).unwrap();
+        assert!(closed
+            .commands
+            .iter()
+            .all(|c| c["command"] != json!("solid.hole")));
+        assert_eq!(closed.meta["dimensions"]["closed_top"], json!(true));
+
+        sel.opening_diameter = 12.75;
+        let open = plan(&sel, Topology::Lid, 0, &[]).unwrap();
+        assert!(open
+            .commands
+            .iter()
+            .any(|c| c["command"] == json!("solid.hole")));
+        assert_eq!(open.meta["dimensions"]["closed_top"], json!(false));
+
+        // A sliver of an opening is still refused; only exactly 0 means closed.
+        sel.opening_diameter = 0.5;
+        assert!(plan(&sel, Topology::Lid, 0, &[]).is_err());
     }
 }

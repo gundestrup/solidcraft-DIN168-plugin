@@ -14,6 +14,7 @@ mkdir -p "$OUT_DIR"
 "$CLI" plugin check "$PACKAGE"
 "$CLI" plugin test "$PACKAGE" --require-cases --out "$OUT_DIR" "$@"
 python3 scripts/check_duran_geometry.py "$CLI" "$OUT_DIR/build-duran-lid.sc"
+python3 scripts/check_parametric_rebuild.py "$CLI"
 
 # All cases passed (set -e): record the host version they ran on for the
 # README's shields.io endpoint badge (badges/tested-host.json, committed).

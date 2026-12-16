@@ -160,7 +160,13 @@ fn selection(params: &Value, topology: Topology) -> Result<Selection, Fail> {
     sel.skirt_height = number(params, "skirt_height", sel.skirt_height, 1.0)?;
     sel.plate_thickness = number(params, "plate_thickness", sel.plate_thickness, 1.0)?;
     sel.with_neck = boolean(params, "with_neck", sel.with_neck)?;
-    sel.opening_diameter = number(params, "opening_diameter", sel.opening_diameter, 1.0)?;
+    sel.opening_diameter = number(params, "opening_diameter", sel.opening_diameter, 0.0)?;
+    if sel.opening_diameter > 0.0 && sel.opening_diameter < 1.0 {
+        return invalid(
+            "opening_diameter",
+            "must be 0 (closed top) or at least 1 mm",
+        );
+    }
     sel.riser_height = number(params, "riser_height", sel.riser_height, 0.0)?;
     sel.riser_turns = number(params, "riser_turns", sel.riser_turns, 0.0)?;
     sel.cap_wall = number(params, "cap_wall", sel.cap_wall, plan::MIN_RADIAL_WALL)?;

@@ -214,9 +214,9 @@
               "type": "number",
               "title": "Cap opening",
               "default": 12.75,
-              "minimum": 1,
+              "minimum": 0,
               "unit": "mm",
-              "description": "Through-opening in the top plate when the male neck is disabled; ignored when a neck is added.",
+              "description": "Through-opening in the top plate when the male neck is disabled; 0 leaves the top plate closed (a solid cap). Ignored when a neck is added.",
               "x-solidcraft-section": "Lid"
             },
             "riser_height": {
@@ -536,9 +536,9 @@
               "type": "number",
               "title": "Cap opening",
               "default": 12.75,
-              "minimum": 1,
+              "minimum": 0,
               "unit": "mm",
-              "description": "Through-opening in the top plate when the male neck is disabled; ignored when a neck is added.",
+              "description": "Through-opening in the top plate when the male neck is disabled; 0 leaves the top plate closed (a solid cap). Ignored when a neck is added.",
               "x-solidcraft-section": "Lid"
             },
             "riser_height": {
