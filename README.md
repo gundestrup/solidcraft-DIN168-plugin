@@ -1,6 +1,6 @@
 # solidcraft-DIN168-plugin
 
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](#licence)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![SolidCraft plugin](https://img.shields.io/badge/SolidCraft-plugin-blue)](https://github.com/tangency-labs/solidcraft)
 [![Tested on SolidCraft](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgundestrup%2Fsolidcraft-DIN168-plugin%2Fmain%2Fbadges%2Ftested-host.json)](scripts/test.sh)
 [![GitHub release](https://img.shields.io/github/v/release/gundestrup/solidcraft-DIN168-plugin)](https://github.com/gundestrup/solidcraft-DIN168-plugin/releases)
@@ -369,7 +369,6 @@ depth, and position with `inspect.holes`.
 
 ## Licence
 
-Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at
-your option — see `NOTICE` for provenance.
+Licensed under the [MIT licence](LICENSE) — see `NOTICE` for provenance.
 Dimension data derives from published DIN 168 tables, not from the DIN
 standard document itself.

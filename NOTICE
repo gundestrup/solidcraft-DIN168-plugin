@@ -4,8 +4,7 @@ Copyright (c) 2026 Svend Gundestrup
 Provenance and licensing notes
 ==============================
 
-This plugin is an independent reimplementation, licensed MIT (and, from 0.2.0, also
-Apache-2.0 at the user's option), of the construction recipes proven in the author's
+This plugin is an independent reimplementation, licensed MIT, of the construction recipes proven in the author's
 own research prototype `DIN168-3d` (part of the `gundestrup/tools`
 repository, published under AGPLv3). No files were copied from that tree;
 the dimensional rules and command sequences were re-derived from the

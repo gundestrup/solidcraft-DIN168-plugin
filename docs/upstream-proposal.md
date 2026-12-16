@@ -83,7 +83,7 @@ lip seal, Ø21 step.
 | Verify catalogue against DIN 168-1 itself | Not possible here (paid standard). Stated plainly in README/NOTICE/catalogue; ask a maintainer or the reviewer with access to confirm |
 | Male (bead) crest/foot radii: R2/R1 or R1/R2 | **Open, documented** — README "Verification status"; resolve with a measured part or DIN 168-1 |
 | Source licensing of catalogue numbers | Handled: only dimensions/rules are used, with provenance in `NOTICE` and the catalogue `sources`; the DIN text is not copied. Say so in the PR |
-| Licence `MIT OR Apache-2.0` | Done — `LICENSE-MIT` + `LICENSE-APACHE`, `license = "MIT OR Apache-2.0"` |
+| Licence | `MIT` (single SPDX id, as the Workshop requires). Upstream contributions are `MIT OR Apache-2.0`: contributing code upstream means offering it under those terms, which the MIT-licensed plugin allows |
 | Code authorship/AI-assistance statement for the PR | Drafted below |
 | Upstream issue opened | Not started (waiting on the open items above) |
 | `GLS80` (3 starts, lead 15) and `GL25` pitch variants decided | `GL25x3.0`/`GL25x3.5` are separate ids; `GLS80` is out of the 24-size scope |
@@ -92,7 +92,7 @@ lip seal, Ø21 step.
 Suggested authorship statement for the issue/PR: "Developed with AI
 assistance (Claude Code). I reviewed the code and ran the plugin test
 suite and real-kernel measurements myself. Contributed under
-`MIT OR Apache-2.0`; dimensions come from published tables (see
+the upstream project's terms (`MIT OR Apache-2.0`); dimensions come from published tables (see
 `NOTICE`), no standard text is copied."
 
 ## Draft issue text
