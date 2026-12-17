@@ -1,7 +1,7 @@
 [package]
 # The crate name sets the built file's name, `din168.wasm`; plugin.json names it as the module.
 name = "din168"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2021"
 publish = false
 license = "MIT"
