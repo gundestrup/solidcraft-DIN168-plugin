@@ -5,6 +5,24 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html);
 the GitHub release notes for each tag mirror its section.
 
+## [0.3.1] — 2026-12-17
+
+Documentation and assets only; the plugin's behaviour is unchanged from 0.3.0.
+
+### Added
+
+- `examples/duran-cap-GL32-closed.sc` and its entry parameters
+  (`duran-cap-GL32-closed.json`): the Duran GL32 reference cap with a solid
+  top, with a README section and two screenshots.
+- `scripts/check_mesh_bands.py`: builds every size at zero clearance and checks
+  the exported mesh diameters against the published bands (all 24 caps and 21
+  rings pass; GL8–GL12 have no ring partner under the wall rule).
+
+### Changed
+
+- The Workshop manifest lists 15 pictures (annotated adapter, closed caps,
+  GL125 cap, adapter, ring, lid and Duran cap with their sections).
+
 ## [0.3.0] — 2026-12-16
 
 Verified with SolidCraft 0.66.0 (68 plugin cases, the Duran opening check and
