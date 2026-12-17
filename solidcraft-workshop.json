@@ -35,15 +35,43 @@
       "role": "package"
     },
     {
+      "path": "images/adapter-GL45-GL32-annotated.png",
+      "role": "image"
+    },
+    {
+      "path": "images/cap-GL45-closed.png",
+      "role": "image"
+    },
+    {
+      "path": "images/cap-GL45-closed-section.png",
+      "role": "image"
+    },
+    {
+      "path": "images/adapter-GL45-GL32.png",
+      "role": "image"
+    },
+    {
+      "path": "images/adapter-GL45-GL32-section.png",
+      "role": "image"
+    },
+    {
+      "path": "images/cap-GL125.png",
+      "role": "image"
+    },
+    {
+      "path": "images/cap-GL125-section.png",
+      "role": "image"
+    },
+    {
       "path": "images/ring.png",
       "role": "image"
     },
     {
-      "path": "images/lid.png",
+      "path": "images/ring-section.png",
       "role": "image"
     },
     {
-      "path": "images/ring-section.png",
+      "path": "images/lid.png",
       "role": "image"
     },
     {
