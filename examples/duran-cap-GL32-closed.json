@@ -1,0 +1,14 @@
+{
+  "entry": "build-lid",
+  "description": "Closed GL32 cap to the Duran 292391907 drawing: four starts, 21.8 mm skirt, 2.2 mm plate, 2.925 mm wall (38.2 mm barrel), zero clearance, solid top. Paste the params into din168.build-lid.",
+  "params": {
+    "inner_id": "GL32",
+    "inner_starts": 4,
+    "inner_clearance": 0,
+    "skirt_height": 21.8,
+    "plate_thickness": 2.2,
+    "cap_wall": 2.925,
+    "with_neck": false,
+    "opening_diameter": 0
+  }
+}

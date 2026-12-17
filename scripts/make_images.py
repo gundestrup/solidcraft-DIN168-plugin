@@ -123,6 +123,19 @@ def designs():
             ("cap-GL45-closed", None, {"view": "iso"}),
             ("cap-GL45-closed-section", section_on_axis, {"view": "front"}),
         ]),
+        ("duran-cap-closed", "build-lid", {
+            "inner_id": "GL32",
+            "inner_starts": 4,
+            "inner_clearance": 0,
+            "skirt_height": 21.8,
+            "plate_thickness": 2.2,
+            "cap_wall": 2.925,
+            "with_neck": False,
+            "opening_diameter": 0,
+        }, [
+            ("duran-cap-closed", None, {"view": "iso"}),
+            ("duran-cap-closed-section", section_on_axis, {"view": "front"}),
+        ]),
         ("duran-cap", "build-lid", {
             "inner_id": "GL32",
             "inner_starts": 4,

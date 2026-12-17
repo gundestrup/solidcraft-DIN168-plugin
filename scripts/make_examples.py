@@ -5,7 +5,8 @@ Each one is the plugin's own command plan (via `dump_plan`) run on the real
 kernel and saved as a SolidCraft design, with the cache stripped so the files
 stay small; SolidCraft rebuilds the geometry on open. Every dimension is a
 named parameter, so open one and edit it in the Parameters panel.
-Usage: scripts/make_examples.py <solidcraft-cli>
+Usage: scripts/make_examples.py <solidcraft-cli> [example-name ...]
+(with names, only those examples are regenerated)
 """
 import json
 import subprocess
@@ -27,16 +28,22 @@ EXAMPLES = [
         "inner_starts": 4, "inner_clearance": 0, "skirt_height": 21.8,
         "plate_thickness": 2.2, "cap_wall": 2.925, "with_neck": False,
         "opening_diameter": 12.75}),
+    ("duran-cap-GL32-closed", "lid", "GL32", "GL32", {
+        "inner_starts": 4, "inner_clearance": 0, "skirt_height": 21.8,
+        "plate_thickness": 2.2, "cap_wall": 2.925, "with_neck": False,
+        "opening_diameter": 0}),
 ]
 
 
-def main(cli):
+def main(cli, only):
     subprocess.run(["cargo", "build", "--bin", "dump_plan"], cwd=ROOT, check=True,
                    capture_output=True)
     out_dir = ROOT / "examples"
     out_dir.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         for name, topology, inner, outer, params in EXAMPLES:
+            if only and name not in only:
+                continue
             plan = subprocess.run(
                 [str(ROOT / "target/debug/dump_plan"), topology, inner, outer,
                  json.dumps(params)], capture_output=True, text=True, check=True).stdout
@@ -54,4 +61,4 @@ def main(cli):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2:])

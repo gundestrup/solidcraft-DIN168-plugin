@@ -85,6 +85,14 @@
     {
       "path": "images/duran-cap-section.png",
       "role": "image"
+    },
+    {
+      "path": "images/duran-cap-closed.png",
+      "role": "image"
+    },
+    {
+      "path": "images/duran-cap-closed-section.png",
+      "role": "image"
     }
   ]
 }
