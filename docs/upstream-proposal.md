@@ -1,8 +1,11 @@
 # Upstreaming DIN 168 round threads into SolidCraft
 
-Status: preparation. Nothing has been proposed or opened upstream yet.
+Status: preparation. No round-thread issue or PR is open upstream yet; the
+related helix work is listed under [Related upstream work](#related-upstream-work).
 Process facts below come from upstream's `CONTRIBUTING.md` and
-`docs/threads.md` (read 2026-12-15); recheck them before acting.
+`docs/threads.md` (read 2026-12-15, `docs/threads.md` rechecked 2026-12-22
+at upstream `f22d36a470`: a modelled knuckle thread is still refused and a
+groove is still a polygon); recheck them before acting.
 
 ## Where DIN 168 would live upstream
 
@@ -49,8 +52,48 @@ Process facts below come from upstream's `CONTRIBUTING.md` and
 - A tangent-arc profile construction (`src/profile.rs`) with unit tests,
   verified on the internal side against the Duran GL32 drawing.
 - A real-kernel proof that the helical sweep of that profile builds closed
-  solids (63 cases) — i.e. the geometry is achievable with existing sweeps.
+  solids (68 `plugin test` cases, GL8–GL125, plus a parametric rebuild
+  check) — i.e. the geometry is achievable with existing sweeps.
 - Golden vectors (below) for an upstream test.
+
+## Related upstream work
+
+Upstream issue #29376 (the plugin author's report: a helical bead joined to a
+cylinder fails after a parameter change) is the plugin's thread path failing
+in the kernel. It has two parts, kept apart:
+
+- **Equation-curve refit, PR #35827** (open, in review). A 3D equation curve
+  a parameter change takes out of its tolerance is fitted again, as a new
+  curve is, unless a constraint or a feature names one of its fit points.
+  This fixes the plugin's rebuild after a size edit (core radius 40 mm). It
+  does not touch `solid.thread`: catalogue threads are cut with the exact
+  screw sweep, not an equation curve.
+- **Exact screw sweep along a helix**, local branch `sweep-exact-helix`
+  (`544885dff6`, not pushed, a separate PR still to come). A sweep along a
+  helix with the profile's turn fixed by its axis sweeps the helix's exact
+  screw motion, whatever the profile. That is the kernel motion an
+  arc-bearing modelled groove would use, so it is the evidence for question
+  1 of the draft issue. Its result against this plugin's suite is recorded
+  below.
+
+### Plugin suite on the exact screw sweep
+
+Run 2026-12-22 with plugin 0.3.1 (`dist/din168/din168.wasm`) on a
+`solidcraft-cli` 0.69.0 built from `sweep-exact-helix` at `544885dff6`
+(based on upstream `29e50f5f1c`; it does not contain PR #35827):
+
+| Check | Result |
+| --- | --- |
+| `plugin check` | no problems |
+| `plugin test --require-cases` (68 cases: 48 dimension, 4 validate/error, 16 real-kernel builds incl. GL80, GL125, pitches 2–5, two-turn ring, second instance) | 68 passed, 0 failed |
+| `scripts/check_duran_geometry.py` | Ø12.75 mm opening through the 2.20 mm plate at z = 24.00 mm: pass |
+| `scripts/check_parametric_rebuild.py` (skirt, plate, wall, clearance, core radius 30 and 12 mm) | 6 passed, 0 failed |
+
+The plugin's sweeps keep the profile's turn to `[0,0,1]` with no twist,
+scale or rails, so on this branch each equation-curve helix is taken as the
+kernel's exact helix and swept by its screw motion: the suite exercises the
+new path, not the spline one. `badges/tested-host.json` was not changed: the
+badge records released hosts only.
 
 ## Golden test vectors (Duran GL32, 0668012-GZA-0GL32-A)
 
@@ -76,16 +119,17 @@ lip seal, Ø21 step.
 
 | Item | State |
 | --- | --- |
-| Plugin builds, passes `plugin check` and 66 real-kernel cases | Done |
+| Plugin builds, passes `plugin check` and 68 real-kernel cases | Done |
 | Internal profile and diameters vs. Duran drawing | Done |
 | Diameters/pitches vs. BAER, micro-components, ModelsCAD, SCAT, StenM's Printables generator (plausibility only, GPL v3, nothing copied) | Done (secondary sources; GL56/GL100/GL112 corrected from the tolerance columns) |
 | Built geometry measured against the specification (diameters, lead, hand) | Done — `scripts/measure_built_parts.py`, see README |
 | Verify catalogue against DIN 168-1 itself | Not possible here (paid standard). Stated plainly in README/NOTICE/catalogue; ask a maintainer or the reviewer with access to confirm |
-| Male (bead) crest/foot radii: R2/R1 or R1/R2 | **Open, documented** — README "Verification status"; resolve with a measured part or DIN 168-1 |
+| Male (bead) crest/foot radii: R2/R1 or R1/R2 | **Open, documented** — README "Verification status"; resolve with a measured part or DIN 168-1. Practical evidence (2026-12): a printed GL36 cap and a printed GL36→GL45 adaptor fit a real GL36 bottle; a printed GL45 cap on the printed adaptor is being tried. Fit is not a measurement, so the item stays open |
 | Source licensing of catalogue numbers | Handled: only dimensions/rules are used, with provenance in `NOTICE` and the catalogue `sources`; the DIN text is not copied. Say so in the PR |
 | Licence | `MIT` (single SPDX id, as the Workshop requires). Upstream contributions are `MIT OR Apache-2.0`: contributing code upstream means offering it under those terms, which the MIT-licensed plugin allows |
 | Code authorship/AI-assistance statement for the PR | Drafted below |
 | Upstream issue opened | Not started (waiting on the open items above) |
+| Kernel path for a round groove | #29376: refit in PR #35827 (review); exact screw sweep on `sweep-exact-helix` (local), plugin suite result above |
 | `GLS80` (3 starts, lead 15) and `GL25` pitch variants decided | `GL25x3.0`/`GL25x3.5` are separate ids; `GLS80` is out of the 24-size scope |
 | Plastic S/B threads | Out of scope (separate proposal) |
 
@@ -117,6 +161,12 @@ the upstream project's terms (`MIT OR Apache-2.0`); dimensions come from publish
 >    plugin joins a bead, since a cut leaves a wrong shape)?
 > 3. Where should the catalogue entries and profile maths live
 >    (`crates/feature-*` vs. the thread catalogue)?
+>
+> The plugin's thread path is the subject of #29376: the equation-curve
+> rebuild is fixed in #35827, and I have a kernel change, not yet proposed,
+> that sweeps a profile along a helix by the helix's exact screw motion,
+> arcs included. The plugin's 68 cases (GL8–GL125, pitches 2–5) and its
+> parametric rebuild check pass on it.
 >
 > Data caveats: sizes come from secondary tables (BAER,
 > micro-components, ModelsCAD, SCAT), not DIN 168-1; three printed values
