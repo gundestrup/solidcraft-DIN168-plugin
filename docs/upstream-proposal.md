@@ -1,7 +1,10 @@
 # Upstreaming DIN 168 round threads into SolidCraft
 
-Status: preparation. No round-thread issue or PR is open upstream yet; the
-related helix work is listed under [Related upstream work](#related-upstream-work).
+Status: the round-thread issue is open upstream as
+[tangency-labs/solidcraft#33348](https://github.com/tangency-labs/solidcraft/issues/33348)
+(posted 2026-12-15; no maintainer reply as of 2026-12-23). There is no
+round-thread PR. The related helix work is listed under
+[Related upstream work](#related-upstream-work).
 Process facts below come from upstream's `CONTRIBUTING.md` and
 `docs/threads.md` (read 2026-12-15, `docs/threads.md` rechecked 2026-12-22
 at upstream `f22d36a470`: a modelled knuckle thread is still refused and a
@@ -27,7 +30,8 @@ groove is still a polygon); recheck them before acting.
 
 1. Open a GitHub issue first (bigger than a bug fix). Title it as the
    capability, not the standard: *arc-bearing (round) modelled thread
-   profiles, with DIN 168 GL as the first user*. Draft below.
+   profiles, with DIN 168 GL as the first user*. Done: #33348. New results
+   go there as comments.
 2. Claim it with a draft PR titled `<summary> (#N)` (an empty
    `claim: #N` commit is fine); the lowest-numbered open PR wins. Push at
    least every 72 hours or the claim can be taken over.
@@ -68,24 +72,41 @@ in the kernel. It has two parts, kept apart:
   This fixes the plugin's rebuild after a size edit (core radius 40 mm). It
   does not touch `solid.thread`: catalogue threads are cut with the exact
   screw sweep, not an equation curve.
-- **Exact screw sweep along a helix**, local branch `sweep-exact-helix`
-  (`544885dff6`, not pushed, a separate PR still to come). A sweep along a
-  helix with the profile's turn fixed by its axis sweeps the helix's exact
-  screw motion, whatever the profile. That is the kernel motion an
+- **Exact screw sweep along a helix, draft PR #36997** (branch
+  `sweep-exact-helix`). A sweep along an equation curve that traces a helix,
+  with the profile's turn fixed by the helix's axis, is swept by the helix's
+  exact screw motion, whatever the profile. That is the kernel motion an
   arc-bearing modelled groove would use, so it is the evidence for question
-  1 of the draft issue. Its result against this plugin's suite is recorded
-  below.
+  1 of the issue.
+
+### What the screw sweep showed
+
+- **Why the join failed.** The drawn curve is a spline that strays up to
+  0.01 mm from the helix. The bead's walls followed it, wove in and out of
+  the cylinder, and the join failed or took minutes.
+- **Why the volume was off at first.** The spline runs straight at its ends,
+  so it starts 1.5 to 2 degrees off the helix. A plane from
+  `construct.plane.along_path` at the start leans as far, and the screw
+  motion carried that lean along the whole thread: the bead was 0.035 % too
+  small at 30 mm. The kernel's sweep tolerance was not the cause. The profile
+  is now turned square to the helix for this sweep.
+- **Accuracy now.** The bead alone, at 15, 30 and 40 mm core radius, is
+  within 4 parts in 100 billion of the calculated volume. The issue's ten
+  cases (five radii, each changed to and made new) all build, in 0.5 to
+  1.9 s, with the calculated volumes. On main at `ea7f62563e`, the changes to
+  26.475, 30 and 40 mm fail.
 
 ### Plugin suite on the exact screw sweep
 
-Run 2026-12-22 with plugin 0.3.1 (`dist/din168/din168.wasm`) on a
-`solidcraft-cli` 0.69.0 built from `sweep-exact-helix` at `544885dff6`
-(based on upstream `29e50f5f1c`; it does not contain PR #35827):
+Run 2026-12-23 with plugin 0.3.1 (`dist/din168/din168.wasm`) on a
+`solidcraft-cli` 0.70.0 built from `sweep-exact-helix` with upstream main
+`eac23bc95d` merged in. The code is that of `da2a302d0c` except for the line
+breaks of one comment. It does not contain PR #35827:
 
 | Check | Result |
 | --- | --- |
 | `plugin check` | no problems |
-| `plugin test --require-cases` (68 cases: 48 dimension, 4 validate/error, 16 real-kernel builds incl. GL80, GL125, pitches 2–5, two-turn ring, second instance) | 68 passed, 0 failed |
+| `plugin test --require-cases` (68 cases: 48 dimension, 15 real-kernel builds incl. GL80, GL125, pitches 2–5, two-turn ring, second instance; 2 validate, 1 catalogue, 2 refusals) | 68 passed, 0 failed |
 | `scripts/check_duran_geometry.py` | Ø12.75 mm opening through the 2.20 mm plate at z = 24.00 mm: pass |
 | `scripts/check_parametric_rebuild.py` (skirt, plate, wall, clearance, core radius 30 and 12 mm) | 6 passed, 0 failed |
 
@@ -119,7 +140,7 @@ lip seal, Ø21 step.
 
 | Item | State |
 | --- | --- |
-| Plugin builds, passes `plugin check` and 68 real-kernel cases | Done |
+| Plugin builds, passes `plugin check` and all 68 `plugin test` cases | Done |
 | Internal profile and diameters vs. Duran drawing | Done |
 | Diameters/pitches vs. BAER, micro-components, ModelsCAD, SCAT, StenM's Printables generator (plausibility only, GPL v3, nothing copied) | Done (secondary sources; GL56/GL100/GL112 corrected from the tolerance columns) |
 | Built geometry measured against the specification (diameters, lead, hand) | Done — `scripts/measure_built_parts.py`, see README |
@@ -127,55 +148,37 @@ lip seal, Ø21 step.
 | Male (bead) crest/foot radii: R2/R1 or R1/R2 | **Open, documented** — README "Verification status"; resolve with a measured part or DIN 168-1. Practical evidence (2026-12): a printed GL36 cap and a printed GL36→GL45 adaptor fit a real GL36 bottle; a printed GL45 cap on the printed adaptor is being tried. Fit is not a measurement, so the item stays open |
 | Source licensing of catalogue numbers | Handled: only dimensions/rules are used, with provenance in `NOTICE` and the catalogue `sources`; the DIN text is not copied. Say so in the PR |
 | Licence | `MIT` (single SPDX id, as the Workshop requires). Upstream contributions are `MIT OR Apache-2.0`: contributing code upstream means offering it under those terms, which the MIT-licensed plugin allows |
-| Code authorship/AI-assistance statement for the PR | Drafted below |
-| Upstream issue opened | Not started (waiting on the open items above) |
-| Kernel path for a round groove | #29376: refit in PR #35827 (review); exact screw sweep on `sweep-exact-helix` (local), plugin suite result above |
+| Code authorship/AI-assistance statement for the PR | Posted with #33348 |
+| Upstream issue opened | Done: #33348 (2026-12-15), waiting for a maintainer |
+| Kernel path for a round groove | #29376: refit in PR #35827 (review); exact screw sweep in draft PR #36997, plugin suite result above |
 | `GLS80` (3 starts, lead 15) and `GL25` pitch variants decided | `GL25x3.0`/`GL25x3.5` are separate ids; `GLS80` is out of the 24-size scope |
 | Plastic S/B threads | Out of scope (separate proposal) |
 
-Suggested authorship statement for the issue/PR: "Developed with AI
+Authorship statement for a PR: "Developed with AI
 assistance (Claude Code). I reviewed the code and ran the plugin test
 suite and real-kernel measurements myself. Contributed under
 the upstream project's terms (`MIT OR Apache-2.0`); dimensions come from published tables (see
 `NOTICE`), no standard text is copied."
 
-## Draft issue text
+## The upstream issue
 
-> **Arc-bearing modelled thread profiles (round/knuckle), with DIN 168 GL
-> as the first user**
->
-> `docs/threads.md` says a knuckle thread's round form can only be
-> cosmetic, because groove cutting works from a polygon section. DIN 168
-> (GL glass-container threads, GL8–GL125) and DIN 405 Rd are both round
-> profiles. DIN 168's profile is three tangent circular arcs (b = P·k,
-> c = b/2, R1 = 0.366·b, R2 tabled per pitch; 30° internal, 60° external).
->
-> I have a working command plugin
-> (`gundestrup/solidcraft-DIN168-plugin`, MIT) that builds these threads
-> with the existing helical `solid.sweep`, with 24 sizes and real-kernel
-> tests, and a Duran GL32 cap as a golden reference. I'd like to ask:
->
-> 1. Is generalising the groove section from a polygon to an arc-bearing
->    loop (`Loop2`/`Region2`) the right direction?
-> 2. Should external round threads be a cut groove or a joined bead (the
->    plugin joins a bead, since a cut leaves a wrong shape)?
-> 3. Where should the catalogue entries and profile maths live
->    (`crates/feature-*` vs. the thread catalogue)?
->
-> The plugin's thread path is the subject of #29376: the equation-curve
-> rebuild is fixed in #35827, and I have a kernel change, not yet proposed,
-> that sweeps a profile along a helix by the helix's exact screw motion,
-> arcs included. The plugin's 68 cases (GL8–GL125, pitches 2–5) and its
-> parametric rebuild check pass on it.
->
-> Data caveats: sizes come from secondary tables (BAER,
-> micro-components, ModelsCAD, SCAT), not DIN 168-1; three printed values
-> were corrected from the table's tolerance columns.
+#33348 holds the posted text and is the place to read it. It asks three
+questions, all still unanswered:
+
+1. Is generalising the groove section from a polygon to an arc-bearing
+   loop (`Loop2`/`Region2`) the right direction?
+2. Should external round threads be a cut groove or a joined bead?
+3. Where should the catalogue entries and profile maths live
+   (`crates/feature-*` vs. the thread catalogue)?
+
+Two comments followed: the licence correction (2026-12-16) and the band
+check of all 24 sizes (2026-12-18). The screw-sweep results above have not
+been posted there yet.
 
 ## Sequence
 
-1. Resolve the open items (DIN 168-1 check, male profile, licence).
-2. Post the issue; wait for maintainer direction on 1–3 above.
+1. Resolve the open items (DIN 168-1 check, male profile).
+2. Wait for maintainer direction on questions 1–3 in #33348.
 3. Claim with a draft PR once the design is agreed.
 4. Keep the plugin as the generator/part-builder; once `solid.thread`
    supports DIN 168, switch the plugin's thread creation to it.
