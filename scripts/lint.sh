@@ -21,7 +21,7 @@ done
 if command -v markdownlint-cli2 >/dev/null 2>&1; then
   markdownlint-cli2 "**/*.md"
 else
-  npx --yes markdownlint-cli2 "**/*.md"
+  npx --yes --ignore-scripts markdownlint-cli2@0.23.2 "**/*.md"
 fi
 
 python3 -m py_compile \

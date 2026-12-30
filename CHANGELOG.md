@@ -5,6 +5,13 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html);
 the GitHub release notes for each tag mirror its section.
 
+## [Unreleased]
+
+### Changed
+
+- `scripts/lint.sh` downloads a fixed `markdownlint-cli2` version (0.23.2)
+  with install scripts turned off, when none is installed.
+
 ## [0.3.1] — 2026-12-17
 
 Documentation and assets only; the plugin's behaviour is unchanged from 0.3.0.
