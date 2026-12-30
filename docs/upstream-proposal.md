@@ -162,7 +162,7 @@ the upstream project's terms (`MIT OR Apache-2.0`); dimensions come from publish
 
 ## The upstream issue
 
-#33348 holds the posted text and is the place to read it. It asks three
+Issue #33348 holds the posted text and is the place to read it. It asks three
 questions, all still unanswered:
 
 1. Is generalising the groove section from a polygon to an arc-bearing
